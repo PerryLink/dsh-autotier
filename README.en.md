@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-autotier-hero-en-dark.webp">
-  <img src="docs/assets/dsh-autotier-hero-en-light.webp" width="100%" alt="dsh-autotier: one instruction in, one tier decision out — strong plans, cheap implements, no manual model switching">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-en-light.webp" width="100%" alt="dsh-autotier: one instruction in, one tier decision out — strong plans, cheap implements, no manual model switching">
 </picture>
 
 # dsh-autotier
@@ -134,8 +134,8 @@ While the cheap tier executes, high-risk tool calls are denied by a
 deterministic guard, and repeated failures escalate to the strong tier for a TTL.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-autotier-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-autotier-flow-v5-light.svg" width="100%" alt="dsh-autotier structure: deterministic signals and confidence → rule layer or judge → strong and cheap lanes (the guard sits on cheap) → landing seam, with plan handoff and failure escalation crossing the lanes">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-flow-v5-light.svg" width="100%" alt="dsh-autotier structure: deterministic signals and confidence → rule layer or judge → strong and cheap lanes (the guard sits on cheap) → landing seam, with plan handoff and failure escalation crossing the lanes">
 </picture>
 
 ## Compatibility
@@ -202,7 +202,7 @@ optional and only makes the router's decisions visible to the model (see
 
 ## Quick start
 
-![dsh-autotier: real terminal run](docs/assets/dsh-autotier-demo.gif)
+![dsh-autotier: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

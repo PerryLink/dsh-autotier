@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-autotier-hero-en-dark.webp">
-  <img src="docs/assets/dsh-autotier-hero-en-light.webp" width="100%" alt="dsh-autotier: entra una instrucción y sale una decisión de nivel — strong planifica, cheap implementa, sin cambiar de modelo a mano">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-en-light.webp" width="100%" alt="dsh-autotier: entra una instrucción y sale una decisión de nivel — strong planifica, cheap implementa, sin cambiar de modelo a mano">
 </picture>
 
 # dsh-autotier
@@ -109,11 +109,11 @@ determinista rechaza las llamadas de alto riesgo y los fallos repetidos escalan
 al nivel strong durante un TTL.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-autotier-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-autotier-flow-v5-light.svg" width="100%" alt="dsh-autotier structure: deterministic signals and confidence → rule layer or judge → strong and cheap lanes (the guard sits on cheap) → landing seam, with plan handoff and failure escalation crossing the lanes">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-flow-v5-light.svg" width="100%" alt="dsh-autotier structure: deterministic signals and confidence → rule layer or judge → strong and cheap lanes (the guard sits on cheap) → landing seam, with plan handoff and failure escalation crossing the lanes">
 </picture>
 
-![dsh-autotier: ejecución real de terminal](docs/assets/dsh-autotier-demo.gif)
+![dsh-autotier: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 

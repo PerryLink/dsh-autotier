@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-autotier-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-autotier-hero-zh-light.webp" width="100%" alt="dsh-autotier：意图进来、档位出去——强档规划、弱档实施，无需手动切换模型">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-zh-light.webp" width="100%" alt="dsh-autotier：意图进来、档位出去——强档规划、弱档实施，无需手动切换模型">
 </picture>
 
 # dsh-autotier
@@ -54,7 +54,7 @@ DeepSeek Harness 的自动模型分档路由：一条用户指令进来，一个
 
 ## 它是什么
 
-![dsh-autotier 真实终端运行](docs/assets/dsh-autotier-demo.gif)
+![dsh-autotier 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -66,8 +66,8 @@ DeepSeek Harness 的自动模型分档路由：一条用户指令进来，一个
 连续失败按 TTL 升级到强档。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-autotier-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-autotier-flow-v5-light.svg" width="100%" alt="dsh-autotier 结构图：确定性信号与置信度 → 规则层或裁判 → 强档、弱档双通道（守卫守在弱档）→ 落地 seam；两条跨通道桥分别是计划交接与失败升级">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-flow-v5-light.svg" width="100%" alt="dsh-autotier 结构图：确定性信号与置信度 → 规则层或裁判 → 强档、弱档双通道（守卫守在弱档）→ 落地 seam；两条跨通道桥分别是计划交接与失败升级">
 </picture>
 
 ## 兼容性
