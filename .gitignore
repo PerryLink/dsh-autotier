@@ -13,3 +13,4 @@ coverage/
 
 # Evidence / scratch output
 .evidence/
+.tmp/
