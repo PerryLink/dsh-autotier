@@ -10,9 +10,11 @@
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import CommandRuntime from '@deepseek-ai/dsh-commands'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
+import SessionStore from '@deepseek-ai/dsh-session-store'
+import { createSession } from './create-session.ts'
+import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import ToolRuntime, { type ToolExecutionResult } from '@deepseek-ai/dsh-tools'
 import { describe, expect, it } from 'vitest'
 import * as plugin from '../src/index.ts'
@@ -22,15 +24,16 @@ import { MemorySettings } from './harness.ts'
 async function mount() {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
   // 0.2.2: batch execution lives behind a pluggable executor.
-  await ctx.plugin(NativeToolExecutor)
+  await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(CommandRuntime)
   await ctx.plugin(MemorySettings)
   ctx.provide('llm', {} as never)
   const fiber = await ctx.plugin(plugin as unknown as import('@deepseek-ai/cordis').Plugin, {})
-  const session = ctx.sessions.create(SessionId(`tools-${String(Math.random()).slice(2, 8)}`))
+  const session = createSession(ctx, `tools-${String(Math.random()).slice(2, 8)}`)
   const agent = { session, ctx } as unknown as Agent
   return {
     ctx,
@@ -60,7 +63,7 @@ describe('tier_status tool', () => {
   it('registers both tools on the plugin fiber', async () => {
     const harness = await mount()
     try {
-      const names = harness.ctx.tools.schemas(harness.agent).map(schema => schema.name)
+      const names = harness.ctx.tools.getAll(harness.agent).map(schema => schema.name)
       expect(names).toContain('tier_status')
       expect(names).toContain('tier_route')
     } finally {
@@ -136,7 +139,7 @@ describe('tier_route tool', () => {
     const harness = await mount()
     try {
       await harness.fiber.dispose()
-      const names = harness.ctx.tools.schemas(harness.agent).map(schema => schema.name)
+      const names = harness.ctx.tools.getAll(harness.agent).map(schema => schema.name)
       expect(names).not.toContain('tier_status')
       expect(names).not.toContain('tier_route')
       expect(harness.ctx.commands.list(harness.agent).find(entry => entry.name === 'tier')).toBeUndefined()

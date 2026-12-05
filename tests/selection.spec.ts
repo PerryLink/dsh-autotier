@@ -9,7 +9,8 @@
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import AgentRegistry from '@deepseek-ai/dsh-agent'
-import SessionStore from '@deepseek-ai/dsh-session'
+import SessionStore from '@deepseek-ai/dsh-session-store'
+import { createSession } from './create-session.ts'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import { describe, expect, it } from 'vitest'
 import { SelectionSync } from '../src/selection.ts'
@@ -48,7 +49,7 @@ async function mount() {
   // registry must exist before it mounts or the agent registry never applies.
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(AgentRegistry)
-  const session = ctx.sessions.create()
+  const session = createSession(ctx)
   const agent = { id: session.id, session } as unknown as Agent
   const registry = ctx.get('agents')
   registry!.register(agent)

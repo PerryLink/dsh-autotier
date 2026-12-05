@@ -8,9 +8,11 @@
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import CommandRuntime from '@deepseek-ai/dsh-commands'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
+import SessionStore from '@deepseek-ai/dsh-session-store'
+import { createSession } from './create-session.ts'
+import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import ToolRuntime, { defineTool, type ToolExecutionResult } from '@deepseek-ai/dsh-tools'
 import { describe, expect, it } from 'vitest'
 import { resolveConfig } from '../src/config.ts'
@@ -119,16 +121,17 @@ describe('guard verdicts', () => {
 async function mountGuard(config: Parameters<typeof plugin.apply>[1] = {}) {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
   // 0.2.2: batch execution lives behind a pluggable executor, so the harness
   // mounts the native one or every dispatch would find no provider.
-  await ctx.plugin(NativeToolExecutor)
+  await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(CommandRuntime)
   await ctx.plugin(GuardSettings)
   ctx.provide('llm', {} as never)
   const fiber = await ctx.plugin(plugin as unknown as import('@deepseek-ai/cordis').Plugin, config)
-  const session = ctx.sessions.create(SessionId(`guard-${String(Math.random()).slice(2, 8)}`))
+  const session = createSession(ctx, `guard-${String(Math.random()).slice(2, 8)}`)
   const agent = { session, ctx } as unknown as Agent
   let bodyRuns = 0
   ctx.tools.register(defineTool({

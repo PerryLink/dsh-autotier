@@ -12,9 +12,11 @@
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import CommandRuntime from '@deepseek-ai/dsh-commands'
-import SessionStore, { SessionId } from '@deepseek-ai/dsh-session'
+import SessionStore from '@deepseek-ai/dsh-session-store'
+import { createSession } from './create-session.ts'
+import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import ToolRuntime, { type ToolExecutionResult } from '@deepseek-ai/dsh-tools'
 import { describe, expect, it } from 'vitest'
 import * as plugin from '../src/index.ts'
@@ -38,10 +40,11 @@ const MODELS: Record<string, { id: string; name: string; inputModalities: string
 async function mount(llm?: { listProviders: () => { id: string }[]; listModels: (provider: string) => Promise<{ id: string; name: string; inputModalities: string[] }[]> }) {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
   // 0.2.2: batch execution lives behind a pluggable executor.
-  await ctx.plugin(NativeToolExecutor)
+  await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(CommandRuntime)
   await ctx.plugin(MemorySettings)
   ctx.provide('llm', (llm ?? {
@@ -50,7 +53,7 @@ async function mount(llm?: { listProviders: () => { id: string }[]; listModels: 
   }) as never)
   // One stable agent object: the per-agent state store is a WeakMap keyed by
   // identity, so every surface must be handed this exact object.
-  const session = ctx.sessions.create(SessionId(SESSION_ID))
+  const session = createSession(ctx, SESSION_ID)
   const agent = { id: SESSION_ID, session } as unknown as Agent
   ctx.provide('agents', {
     get: (id: unknown) => (id === SESSION_ID ? agent : undefined),

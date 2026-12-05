@@ -17,9 +17,10 @@
 import { Context, Service } from '@deepseek-ai/cordis'
 import type { Fiber, Plugin } from '@deepseek-ai/cordis'
 import CommandRuntime from '@deepseek-ai/dsh-commands'
-import SessionStore from '@deepseek-ai/dsh-session'
+import SessionStore from '@deepseek-ai/dsh-session-store'
+import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
-import * as NativeToolExecutor from '@deepseek-ai/dsh-tool-executor-native'
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import ToolRuntime from '@deepseek-ai/dsh-tools'
 import * as autotier from '../src/index.ts'
 import type { AutotierConfig, VolatileConfig } from '../src/index.ts'
@@ -88,11 +89,12 @@ export interface AutotierHarness {
 export async function createHarness(config: AutotierConfig = {}): Promise<AutotierHarness> {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
   // 0.2.2: `ctx.tools.execute()` takes a whole batch and raw execution lives
   // behind a pluggable executor; the native one keeps the tool bodies dispatchable.
-  await ctx.plugin(NativeToolExecutor)
+  await ctx.plugin(NativeToolRegistry)
   await ctx.plugin(CommandRuntime)
   await ctx.plugin(MemorySettings)
   const settings = ctx.get('settings') as MemorySettings

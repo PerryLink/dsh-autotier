@@ -38,12 +38,16 @@ const temporaryRoot = mkdtempSync(join(tmpdir(), 'dsh-autotier-loader-'))
  */
 function configFor(configLines: string[] = []): string {
   return [
-    "- name: '@deepseek-ai/dsh-session'",
+    "- id: session",
+    "  name: '@deepseek-ai/dsh-session-store'",
+    "- id: session-data-persisted",
+    "  name: '@deepseek-ai/dsh-session-data-persisted'",
+    "- name: '@deepseek-ai/dsh-session-projection'",
     "- name: '@deepseek-ai/dsh-system-prompt'",
     "- name: '@deepseek-ai/dsh-tools'",
     // 0.2.2: batch execution lives behind a pluggable executor, so the composed
     // profile must carry the executor row or every dispatch would find no provider.
-    "- name: '@deepseek-ai/dsh-tool-executor-native'",
+    "- name: '@deepseek-ai/dsh-tool-registry-native'",
     "- name: '@deepseek-ai/dsh-commands'",
     "- name: '@deepseek-ai/dsh-llm'",
     `- name: ${JSON.stringify(pathToFileURL(builtEntry).href)}`,
