@@ -5,12 +5,12 @@ This file keeps no separate version matrix of its own.
 
 ## Host (`@deepseek-ai/dsh`) and Node
 
-- `engines.dsh`: `>=0.2.0-0 <0.4.0-0`
+- `engines.dsh`: `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0`
 - `engines.node`: `^22.19.0 || >=24.9.0`
 - `peerDependencies` for DSH packages (grouped by identical range):
   - `>=0.1.6-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0` — `@deepseek-ai/dsh-agent`, `@deepseek-ai/dsh-api-remotes`, `@deepseek-ai/dsh-client-connection`, `@deepseek-ai/dsh-client-locale`, `@deepseek-ai/dsh-client-ui-conversation`, `@deepseek-ai/dsh-client-ui-settings`, `@deepseek-ai/dsh-client-ui-slots`, `@deepseek-ai/dsh-commands`, `@deepseek-ai/dsh-llm`, `@deepseek-ai/dsh-plan-mode`, `@deepseek-ai/dsh-session`, `@deepseek-ai/dsh-session-projection`, `@deepseek-ai/dsh-settings`, `@deepseek-ai/dsh-tools`, `@deepseek-ai/dsh-typert-protocol`
-- Other peers (not DSH releases): `@deepseek-ai/cordis` `^4.0.5-alpha.1`, `@deepseek-ai/cosmokit` `^1.8.4`, `@deepseek-ai/schemastery` `^3.18.5-alpha.1`
-- `dsh.compatibility.dshReleases` (verbatim): `0.1.2-rc.1` = unsupported, `0.1.5-rc.2` = unsupported, `0.1.6-alpha.2` = unsupported, `0.1.7-rc.1` = compatible, `0.1.7-rc.2` = compatible, `0.2.1-rc.2` = compatible, `0.2.2-rc.1` = compatible, `0.2.3-alpha.1` = compatible.
+- Other peers (not DSH releases): `@deepseek-ai/cordis` `^4.0.5-alpha.1 || ~4.2.0-alpha.3`, `@deepseek-ai/cosmokit` `^1.8.4`, `@deepseek-ai/schemastery` `^3.18.5-alpha.1 || ~3.20.0-alpha.3`
+- `dsh.compatibility.dshReleases` (verbatim): `0.1.2-rc.1` = unsupported, `0.1.5-rc.2` = unsupported, `0.1.6-alpha.2` = unsupported, `0.1.7-rc.1` = compatible, `0.1.7-rc.2` = compatible, `0.2.1-rc.2` = compatible, `0.2.2-rc.1` = compatible, `0.2.3-alpha.1` = compatible, `0.2.3-alpha.4` = compatible.
 
 ## Client / host shape
 

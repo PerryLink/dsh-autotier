@@ -13,7 +13,7 @@
 
 > 🧊 **2026-10-31 起冻结，维护模式。** 不再新增功能；只做安全与依赖修复。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
+最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-09）。
 
 ## 维护状态：🧊 已冻结
 
@@ -77,10 +77,11 @@ DeepSeek Harness 的自动模型分档路由：一条用户指令进来，一个
 | `@deepseek-ai/dsh` `0.1.2-rc.1` | 不再支持；该线早于本插件现在对准的 `SettingsForms` 契约 |
 | `@deepseek-ai/dsh` `0.1.5-rc.2` | 不再支持；它所暴露的 `settings.register` / `settings/updated` 契约已被上游删除 |
 | `@deepseek-ai/dsh` `0.1.6-alpha.2` | 不再支持；同一处删除，首个带 `SettingsForms` 的版本 |
-| `@deepseek-ai/dsh` `0.1.7-rc.2` | **必需**；已对同版 checkout（`typecheck`）与已发布包（`typecheck:ci`、214 项测试）双向验证 |
-| `@deepseek-ai/cordis` `^4.0.3`、`@deepseek-ai/cosmokit` `^1.8.4`、`@deepseek-ai/schemastery` `^3.18.3` | peer 基线 |
+| `@deepseek-ai/dsh` `0.1.7-rc.2` | 兼容（旧线）；已对同版 checkout（`typecheck`）验证 |
+| `@deepseek-ai/dsh` `0.2.3-alpha.4` | **必需**；已对同版 checkout（`typecheck`）与已发布包（`typecheck:ci`、完整测试套件）验证 |
+| `@deepseek-ai/cordis` `^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`、`@deepseek-ai/cosmokit` `^1.8.4`、`@deepseek-ai/schemastery` `^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` | peer 基线 |
 
-peer 范围显式列出四条已发布线（`>=0.1.6-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0`）——因为仅含较早版本元组预发布比较符的 semver 范围无法接纳更晚的 alpha；
+peer 范围显式列出五条已发布线（`>=0.1.6-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0`）——因为仅含较早版本元组预发布比较符的 semver 范围无法接纳更晚的 alpha；
 每次发布波同步刷新。声明的范围刻意宽于已验证范围：它记录清单接受什么，而不是测过什么。
 
 **本次发布是破坏性适配。** `0.1.6` 代宿主移除了本插件赖以构建的 settings **provider** 缝：
@@ -120,8 +121,7 @@ dsh plugin --profile web add github:PerryLink/dsh-autotier
 ```
 
 ```bash
-npm i -g dsh1024
-dsh1024 plugin --profile web add dsh-autotier
+dsh plugin --profile web add dsh-autotier
 ```
 
 随后启动（或重启）harness。该行会被追加到你的 profile `cordis.patch.yml`；
@@ -132,8 +132,7 @@ dsh1024 plugin --profile web add dsh-autotier
 **npm 通道**
 
 ```bash
-npm i -g dsh1024
-dsh1024 plugin --profile web add dsh-autotier
+dsh plugin --profile web add dsh-autotier
 ```
 
 **git 通道**
@@ -288,12 +287,8 @@ Error: dsh-autotier: config.tiers strong and cheap resolve to the same landing (
 
 - **文件** —— 本插件不读文件、不写文件，唯一的写入路径是共享 settings 服务的
   `autotier` 命名空间。
-- **网络** —— 唯一的出站流量是裁判调用，走正常的 `ctx.llm` 路径与所配置的
-  provider。
-- **会话日志** —— 本插件不追加任何自定义会话事件。路由留痕 = 插件 logger 与
-  实时 `autotier/tier-changed` 总线事件；唯一的写入是 plan-mode 服务缺失时回退
-  追加的 `plan/mode`。`0.1.2-alpha.1` 起自定义事件类型 fail-closed，因此不会留下
-  插件自有的持久记录。
+- **网络与隐私** —— 唯一的出站流量是低置信 turn 的裁判调用：它把**最新用户消息的前 2,000 字**（`text.slice(0, 2_000)`，不做脱敏）拼进分类 prompt，发到 `tiers.cheap.provider` 上 `intent.judge.model` 指定的模型；该值为空时取目录中第一个 id 含 `flash` 的模型，再找不到则取第一个模型。要完全关闭这次外发，设 `intent.judge.enabled: false`，路由退回纯确定性规则层。不要把密钥或隐私粘进对话——这段文本会离开本机。
+- **会话日志** —— 裁判调用会向持久会话日志追加一条 `source.kind: 'dsh-autotier'`、`form: 'notice'` 的记录（内容就是分类 prompt，含上述 2,000 字摘录）。除此之外插件不追加其他自定义会话事件：路由留痕 = 插件 logger 与实时 `autotier/tier-changed` 总线事件；另有一次 plan-mode 服务缺失时的 `plan/mode` 回退追加。
 - **凭据** —— 本插件不读取、不记录、不存储任何凭据。
 
 ## 安全边界
@@ -328,7 +323,7 @@ Error: dsh-autotier: config.tiers strong and cheap resolve to the same landing (
 ```bash
 pnpm install
 pnpm run typecheck      # 对照本地 harness checkout 的类型面
-pnpm run typecheck:ci   # 对照已发布的 0.1.7-rc.2 类型面（CI 实际执行）
+pnpm run typecheck:ci   # 对照已发布的 0.2.3-alpha.4 类型面（CI 实际执行）
 pnpm test
 pnpm run build
 pnpm run verify:self-contained

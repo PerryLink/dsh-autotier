@@ -24,11 +24,19 @@ interface FakeLlm {
 function fakeLlm(
   stream: (options: GenerateOptions) => AsyncIterable<StreamChunk>,
   models: readonly string[] = ['deepseek-flash'],
+  efforts: readonly string[] | null = ['off', 'low', 'high', 'max'],
 ): FakeLlm {
   const calls: GenerateOptions[] = []
   const ctx = {
     llm: {
+      listProviders: () => [{ id: 'deepseek-official' }, { id: 'mock' }],
       listModels: () => Promise.resolve(models.map(id => ({ id }))),
+      resolveModelInfo: (provider: string, model: string) => Promise.resolve({
+        provider,
+        id: model,
+        name: model,
+        ...(efforts === null ? {} : { reasoning: { efforts: efforts.map(id => ({ id, name: id })), defaultEffort: efforts[0] } }),
+      }),
       stream: (options: GenerateOptions) => {
         calls.push(options)
         return stream(options)
@@ -98,6 +106,26 @@ describe('judge request options', () => {
     // A value outside the adapter vocabulary is a dead configuration.
     expect(() => Config({ intent: { judge: { effort: 'medium' } } } as never)).toThrow()
     expect(() => resolveConfig({ intent: { judge: { effort: 'medium' } } } as never)).toThrow(/intent\.judge\.effort/u)
+  })
+
+  it('sends at most the first 2,000 characters and tags the source for the session log', async () => {
+    const { ctx, calls } = fakeLlm(textStream('coding'))
+    const text = 'secret '.repeat(400)
+    await runJudge(ctx, resolveConfig({}), text, new AbortController().signal)
+    const message = calls[0]!.messages[0] as unknown as { content: ReadonlyArray<{ text: string }>; source: { kind: string; form: string } }
+    const prompt = message.content[0]!.text
+    expect(prompt).toContain('secret '.repeat(285) + 'secr')
+    expect(prompt).not.toContain('secret '.repeat(400))
+    expect(message.source).toMatchObject({ kind: 'dsh-autotier', form: 'notice' })
+  })
+
+  it('omits reasoningEffort when the target gateway declares no effort vocabulary', async () => {
+    const { ctx, calls } = fakeLlm(textStream('coding'), ['deepseek-flash'], null)
+    const outcome = await runJudge(ctx, resolveConfig({}), 'hello', new AbortController().signal)
+    expect(outcome).toMatchObject({ ok: true, scenario: 'coding', tier: 'cheap' })
+    expect(calls).toHaveLength(1)
+    // Issue #11: the field must not appear at all, not even as undefined.
+    expect(Object.hasOwn(calls[0]!, 'reasoningEffort')).toBe(false)
   })
 
   it('is not re-enabled by the tier escalation ladder', async () => {

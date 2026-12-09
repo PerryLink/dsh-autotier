@@ -13,7 +13,7 @@
 
 Última verificación: DeepSeek Harness.
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-09).
 
 ## Estado de mantenimiento: 🧊 CONGELADO
 
@@ -58,8 +58,7 @@ strong con un TTL de retorno.
 **Canal npm**
 
 ```bash
-npm i -g dsh1024
-dsh1024 plugin --profile web add dsh-autotier
+dsh plugin --profile web add dsh-autotier
 ```
 
 **Canal git**
@@ -126,10 +125,11 @@ al nivel strong durante un TTL.
 | `@deepseek-ai/dsh` `0.1.2-rc.1` | ya no compatible; esa línea es anterior al contrato `SettingsForms` al que apunta ahora el plugin |
 | `@deepseek-ai/dsh` `0.1.5-rc.2` | ya no compatible; el contrato `settings.register` / `settings/updated` que expone fue eliminado aguas arriba |
 | `@deepseek-ai/dsh` `0.1.6-alpha.2` | ya no compatible; la misma eliminación, primera línea con `SettingsForms` |
-| `@deepseek-ai/dsh` `0.1.7-rc.2` | **requerida**; verificada contra el checkout correspondiente (`typecheck`) y los paquetes publicados (`typecheck:ci`, 214 pruebas) |
-| `@deepseek-ai/cordis` `^4.0.3`, `@deepseek-ai/cosmokit` `^1.8.4`, `@deepseek-ai/schemastery` `^3.18.3` | base de peers |
+| `@deepseek-ai/dsh` `0.1.7-rc.2` | compatible (línea antigua); verificada en su checkout |
+| `@deepseek-ai/dsh` `0.2.3-alpha.4` | **requerida**; verificada contra el checkout correspondiente (`typecheck`) y los paquetes publicados (`typecheck:ci`, la suite completa) |
+| `@deepseek-ai/cordis` `^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`, `@deepseek-ai/cosmokit` `^1.8.4`, `@deepseek-ai/schemastery` `^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` | base de peers |
 
-Los rangos de peers nombran las cuatro líneas publicadas (`>=0.1.6-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0`), porque un rango cuyo único comparador de prerelease
+Los rangos de peers nombran las cinco líneas publicadas (`>=0.1.6-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0`), porque un rango cuyo único comparador de prerelease
 está en una tupla anterior no admite un alpha posterior. Se refrescan por ola.
 El rango declarado es deliberadamente más amplio que el verificado: documenta lo
 que acepta el manifiesto, no lo que se ha probado.
@@ -183,8 +183,7 @@ dsh plugin --profile web add github:PerryLink/dsh-autotier
 ```
 
 ```bash
-npm i -g dsh1024
-dsh1024 plugin --profile web add dsh-autotier
+dsh plugin --profile web add dsh-autotier
 ```
 
 Luego inicia (o reinicia) el harness. La fila se añade a tu
@@ -322,14 +321,21 @@ comportamiento dos dueños.
   configuración es del Host: un valor guardado en la página Plugins lo persiste
   el Host en el parche del perfil activo, y este plugin solo lee la instantánea
   viva que se le entrega.
-- **Red** — el único tráfico saliente es la llamada al juez, que pasa por la ruta
-  normal de `ctx.llm` y el provider configurado.
-- **Registro de sesión** — el plugin no añade eventos de sesión propios. El rastro
-  de enrutamiento es el logger del plugin más el evento vivo
-  `autotier/tier-changed`; el único añadido es el `plan/mode` de reserva cuando el
-  servicio de modo plan no está disponible. Los tipos de evento propios son
-  fail-closed desde `0.1.2-alpha.1`, así que no se escribe ningún registro
-  duradero del plugin.
+- **Red y privacidad** — el único tráfico saliente es la llamada al juez en
+  turnos de baja confianza: envía los **primeros 2.000 caracteres** del mensaje
+  más reciente del usuario (`text.slice(0, 2_000)`, sin redacción) dentro del
+  prompt de clasificación al provider `tiers.cheap.provider`, al modelo de
+  `intent.judge.model` o, si está vacío, al primer id que contenga `flash` (y si
+  no hay, al primer modelo del catálogo). Para desactivar por completo esta
+  salida, pon `intent.judge.enabled: false`; el enrutamiento vuelve a la capa
+  determinista. No pegues secretos en el chat: ese texto sale de la máquina.
+- **Registro de sesión** — la llamada al juez añade una entrada
+  `source.kind: 'dsh-autotier'`, `form: 'notice'` al registro de sesión duradero
+  (su contenido es el prompt de clasificación, que incluye el extracto de 2.000
+  caracteres). El plugin no añade otros eventos de sesión propios: el rastro de
+  enrutamiento es el logger más el evento vivo `autotier/tier-changed`, y el
+  único otro añadido es el `plan/mode` de reserva cuando falta el servicio de
+  modo plan.
 - **Secretos** — este plugin no lee, registra ni almacena credenciales.
 
 ## Límites de seguridad
@@ -372,7 +378,7 @@ comportamiento dos dueños.
 ```bash
 pnpm install
 pnpm run typecheck      # contra las caras de tipo del checkout local del harness
-pnpm run typecheck:ci   # contra las caras publicadas 0.1.7-rc.2 (lo que ejecuta CI)
+pnpm run typecheck:ci   # contra las caras publicadas 0.2.3-alpha.4 (lo que ejecuta CI)
 pnpm test
 pnpm run build
 pnpm run verify:self-contained

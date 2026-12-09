@@ -13,7 +13,7 @@
 
 Última verificação: DeepSeek Harness.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-09).
 
 ## Estado de manutenção: 🧊 CONGELADO
 
@@ -57,8 +57,7 @@ retorno.
 **Canal npm**
 
 ```bash
-npm i -g dsh1024
-dsh1024 plugin --profile web add dsh-autotier
+dsh plugin --profile web add dsh-autotier
 ```
 
 **Canal git**
@@ -127,10 +126,11 @@ durante um TTL.
 | `@deepseek-ai/dsh` `0.1.2-rc.1` | não é mais suportada; essa linha é anterior ao contrato `SettingsForms` que o plugin agora mira |
 | `@deepseek-ai/dsh` `0.1.5-rc.2` | não é mais suportada; o contrato `settings.register` / `settings/updated` que ela expõe foi removido a montante |
 | `@deepseek-ai/dsh` `0.1.6-alpha.2` | não é mais suportada; a mesma remoção, primeira linha com `SettingsForms` |
-| `@deepseek-ai/dsh` `0.1.7-rc.2` | **obrigatória**; verificada contra o checkout correspondente (`typecheck`) e os pacotes publicados (`typecheck:ci`, 214 testes) |
-| `@deepseek-ai/cordis` `^4.0.3`, `@deepseek-ai/cosmokit` `^1.8.4`, `@deepseek-ai/schemastery` `^3.18.3` | base de peers |
+| `@deepseek-ai/dsh` `0.1.7-rc.2` | compatível (linha antiga); verificada no checkout correspondente |
+| `@deepseek-ai/dsh` `0.2.3-alpha.4` | **obrigatória**; verificada contra o checkout correspondente (`typecheck`) e os pacotes publicados (`typecheck:ci`, a suíte completa) |
+| `@deepseek-ai/cordis` `^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`, `@deepseek-ai/cosmokit` `^1.8.4`, `@deepseek-ai/schemastery` `^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` | base de peers |
 
-Os ranges de peers nomeiam as quatro linhas publicadas (`>=0.1.6-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0`), porque um range cujo único comparador de prerelease
+Os ranges de peers nomeiam as cinco linhas publicadas (`>=0.1.6-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0`), porque um range cujo único comparador de prerelease
 está numa tupla anterior não admite um alpha posterior. São atualizados por onda.
 O range declarado é deliberadamente mais amplo que o verificado: documenta o que o
 manifesto aceita, não o que foi testado.
@@ -183,8 +183,7 @@ dsh plugin --profile web add github:PerryLink/dsh-autotier
 ```
 
 ```bash
-npm i -g dsh1024
-dsh1024 plugin --profile web add dsh-autotier
+dsh plugin --profile web add dsh-autotier
 ```
 
 Depois inicie (ou reinicie) o harness. A linha é acrescentada ao seu
@@ -320,13 +319,21 @@ também daria a um mesmo comportamento dois donos.
 - **Arquivos** — o plugin não lê nenhum arquivo nem escreve nenhum. A
   configuração é do Host: um valor salvo na página Plugins é persistido pelo Host
   no patch do perfil ativo, e este plugin apenas lê o snapshot vivo que recebe.
-- **Rede** — o único tráfego de saída é a chamada ao juiz, que passa pelo caminho
-  normal de `ctx.llm` e pelo provider configurado.
-- **Log de sessão** — o plugin não anexa eventos de sessão próprios. O rastro de
-  roteamento é o logger do plugin mais o evento vivo `autotier/tier-changed`; a
-  única anexação é o `plan/mode` de reserva quando o serviço de modo plano não
-  está disponível. Tipos de evento próprios são fail-closed a partir de
-  `0.1.2-alpha.1`, então nenhum registro durável do plugin é escrito.
+- **Rede e privacidade** — o único tráfego de saída é a chamada ao juiz em
+  turnos de baixa confiança: ela envia os **primeiros 2.000 caracteres** da
+  mensagem mais recente do usuário (`text.slice(0, 2_000)`, sem redação) no
+  prompt de classificação para o provider `tiers.cheap.provider`, no modelo de
+  `intent.judge.model` ou, quando vazio, no primeiro id que contenha `flash` (e,
+  se não houver, no primeiro modelo do catálogo). Para desligar completamente
+  essa saída, defina `intent.judge.enabled: false`; o roteamento volta à camada
+  determinística. Não cole segredos no chat: esse texto sai da máquina.
+- **Log de sessão** — a chamada ao juiz acrescenta uma entrada
+  `source.kind: 'dsh-autotier'`, `form: 'notice'` ao log de sessão durável (seu
+  conteúdo é o prompt de classificação, que inclui o trecho de 2.000
+  caracteres). O plugin não acrescenta outros eventos de sessão próprios: o
+  rastro de roteamento é o logger mais o evento vivo `autotier/tier-changed`, e
+  o único outro acréscimo é o `plan/mode` de reserva quando o serviço de modo
+  plano está ausente.
 - **Segredos** — este plugin não lê, registra nem armazena credenciais.
 
 ## Limites de segurança
@@ -370,7 +377,7 @@ também daria a um mesmo comportamento dois donos.
 ```bash
 pnpm install
 pnpm run typecheck      # contra as faces de tipo do checkout local do harness
-pnpm run typecheck:ci   # contra as faces publicadas 0.1.7-rc.2 (o que a CI executa)
+pnpm run typecheck:ci   # contra as faces publicadas 0.2.3-alpha.4 (o que a CI executa)
 pnpm test
 pnpm run build
 pnpm run verify:self-contained

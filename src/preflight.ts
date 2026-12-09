@@ -7,8 +7,12 @@
  * Both answers come from the live `ctx.llm` registry and are cached per
  * `provider/model`, so the common case costs one Map lookup. A route that fails
  * pre-flight degrades instead of failing the turn: an unregistered provider
- * falls back to a registered chain entry, and an unsupported effort is omitted
- * (the adapter default then applies). Each degradation is logged once per key.
+ * falls back to a registered chain entry, and an effort the target model does
+ * not explicitly declare is omitted (the adapter default then applies). An
+ * adapter that cannot answer is treated as unknown, so its effort is omitted
+ * too — sending an undeclared `reasoningEffort` to a reasoning-only gateway is
+ * the #11 failure this conservative default avoids. Each degradation is logged
+ * once per key.
  *
  * @module dsh-autotier/preflight
  */
@@ -44,19 +48,26 @@ export class RoutePreflight {
     this.onDegrade = options.onDegrade
   }
 
-  /** One cached capability lookup; a failing adapter is treated as lenient. */
+  /** One cached capability lookup; a failing adapter leaves the effort unknown. */
   private capability(provider: string, model: string): Promise<Capability> {
     const key = `${provider}/${model}`
     let pending = this.capabilities.get(key)
     if (pending === undefined) {
-      const providers = this.ctx.llm.listProviders()
-      const registered = providers.some(entry => entry.id === provider)
-      pending = registered
-        ? this.ctx.llm.resolveModelInfo(provider, model).then(
+      const llm = this.ctx.llm
+      let registered = false
+      try {
+        registered = typeof llm?.listProviders === 'function' && llm.listProviders().some(entry => entry.id === provider)
+      } catch {
+        // A throwing catalogue cannot prove the provider is missing; keep the
+        // route and treat only the effort vocabulary as unknown.
+        registered = true
+      }
+      pending = registered && typeof llm?.resolveModelInfo === 'function'
+        ? llm.resolveModelInfo(provider, model).then(
           info => ({ registered: true, efforts: info.reasoning === undefined ? undefined : new Set(info.reasoning.efforts.map(effort => String(effort.id))) }),
           () => ({ registered: true, efforts: undefined }),
         )
-        : Promise.resolve({ registered: false, efforts: undefined })
+        : Promise.resolve({ registered, efforts: undefined })
       this.capabilities.set(key, pending)
     }
     return pending
@@ -93,14 +104,32 @@ export class RoutePreflight {
       }
     }
     const effort = safe.effort
-    if (effort !== undefined && capability.efforts !== undefined && !capability.efforts.has(effort)) {
+    if (effort !== undefined && capability.efforts?.has(effort) !== true) {
       this.degrade(
         `effort:${route.provider}/${route.model}`,
-        `model "${route.model}" does not accept reasoning effort "${effort}"; the adapter default applies`,
+        capability.efforts === undefined
+          ? `model "${route.model}" does not declare a reasoning-effort vocabulary; omitting reasoning effort "${effort}" and letting the adapter default apply`
+          : `model "${route.model}" does not accept reasoning effort "${effort}"; the adapter default applies`,
       )
       safe = { provider: safe.provider, model: safe.model }
     }
     return safe
+  }
+
+  /**
+   * Resolve the effort to send for one provider/model. An effort is returned
+   * only when the live adapter explicitly declares it; an unknown vocabulary
+   * (unregistered provider, adapter lookup failure, or a model with no
+   * `reasoning` block) returns `undefined` so the caller omits the field.
+   * @param provider - provider route id.
+   * @param model - model id.
+   * @param effort - the configured effort, or undefined to send none.
+   * @returns the effort to send, or undefined to omit it.
+   */
+  async effortFor(provider: string, model: string, effort: string | undefined): Promise<string | undefined> {
+    if (effort === undefined) return undefined
+    const capability = await this.capability(provider, model)
+    return capability.efforts?.has(effort) === true ? effort : undefined
   }
 }
 

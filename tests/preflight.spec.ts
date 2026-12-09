@@ -1,8 +1,8 @@
 /**
  * Route pre-flight suite: a landing whose provider is unregistered falls back
  * to a registered chain entry, an effort the target model rejects is dropped,
- * an adapter that cannot answer is treated leniently, and both answers are
- * cached per provider/model.
+ * an adapter that cannot answer leaves the effort unknown (so it is omitted),
+ * and both answers are cached per provider/model.
  * @module dsh-autotier/tests/preflight.spec
  */
 
@@ -88,13 +88,38 @@ describe('RoutePreflight', () => {
     }
   })
 
-  it('keeps the effort when the adapter cannot answer (lenient)', async () => {
+  it('drops the effort when the adapter cannot answer (unknown vocabulary)', async () => {
     const harness = await mount({ 'cheap-model': 'error' })
     try {
       const route: TierRoute = { provider: 'mock', model: 'cheap-model', effort: 'low' }
       const safe = await harness.preflight.sanitize(route, { ...cheap, provider: 'mock', model: 'cheap-model' })
-      expect(safe).toEqual(route)
-      expect(harness.notes).toEqual([])
+      expect(safe).toEqual({ provider: 'mock', model: 'cheap-model' })
+      expect(harness.notes).toHaveLength(1)
+      expect(harness.notes[0]).toContain('does not declare a reasoning-effort vocabulary')
+    } finally {
+      await harness.dispose()
+    }
+  })
+
+  it('drops the effort when the model resolves without a reasoning vocabulary', async () => {
+    const harness = await mount({})
+    try {
+      const route: TierRoute = { provider: 'mock', model: 'cheap-model', effort: 'low' }
+      const safe = await harness.preflight.sanitize(route, { ...cheap, provider: 'mock', model: 'cheap-model' })
+      expect(safe.effort).toBeUndefined()
+      expect(await harness.preflight.effortFor('mock', 'cheap-model', 'low')).toBeUndefined()
+      expect(harness.notes[0]).toContain('does not declare a reasoning-effort vocabulary')
+    } finally {
+      await harness.dispose()
+    }
+  })
+
+  it('effortFor keeps a declared effort and omits an undeclared one', async () => {
+    const harness = await mount({ 'cheap-model': ['off', 'low'] })
+    try {
+      expect(await harness.preflight.effortFor('mock', 'cheap-model', 'low')).toBe('low')
+      expect(await harness.preflight.effortFor('mock', 'cheap-model', 'max')).toBeUndefined()
+      expect(await harness.preflight.effortFor('mock', 'cheap-model', undefined)).toBeUndefined()
     } finally {
       await harness.dispose()
     }
@@ -112,8 +137,11 @@ describe('RoutePreflight', () => {
         fallback: [{ provider: 'mock', model: 'backup-model' }],
       }
       const safe = await harness.preflight.sanitize({ provider: 'ghost', model: 'ghost-model', effort: 'low' }, tier)
-      expect(safe).toEqual({ provider: 'mock', model: 'backup-model', effort: 'low' })
+      // The fallback target's effort vocabulary is unknown, so the effort is
+      // omitted rather than sent blind (issue #11).
+      expect(safe).toEqual({ provider: 'mock', model: 'backup-model' })
       expect(harness.notes[0]).toContain('is not registered')
+      expect(harness.notes[1]).toContain('does not declare a reasoning-effort vocabulary')
     } finally {
       await harness.dispose()
     }
