@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const SOURCE = 'README.en.md'
 const FILES = ['README.md', SOURCE, 'README.es.md', 'README.pt.md', 'README.hi.md']
-const INSTALL_COMMAND = 'dsh1024 plugin --profile web add dsh-autotier'
+const INSTALL_COMMAND = 'dsh plugin --profile web add dsh-autotier'
 
 const failures = []
 

@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+## [0.2.27] - 2026-12-09
+
+### Fixed
+
+- **Issue #11: never send an undeclared `reasoningEffort`.** `RoutePreflight` now omits the effort whenever the live adapter cannot prove that the target model declares it — an unregistered provider, a failed `resolveModelInfo` lookup, or a model with no `reasoning` block. The low-confidence judge runs its route through the same pre-flight before building `GenerateOptions`, so a reasoning-only OpenAI-compatible gateway that rejects `effort: "off"` no longer loses every judged request or routed subagent. Added unknown-vocabulary regression tests for both the tier landing and the judge wire options.
+
+### Changed
+
+- **Privacy and session-log disclosure now match the code.** The READMEs state that the judge sends the first 2,000 characters of the newest user message to `tiers.cheap.provider` (no redaction), how the cheap model is chosen, and that `intent.judge.enabled: false` disables the call. They also correct the "no custom session events" claim: the judge appends one `source.kind: 'dsh-autotier'` / `form: 'notice'` entry to the durable session log.
+- **Removed the third-party `dsh1024` global CLI instructions** from all five READMEs; every channel now uses the official `dsh plugin add dsh-autotier`.
+- **Compatibility metadata is consistent on 0.2.3-alpha.4:** the five README tables and peer baseline, `dshWorkshop.compatibility.dshVersions`, the workshop invocation (`agent.model.select`), and the Compat profile matrix all name the host line the devDependencies and CI already track.
+
 ## [0.2.26] - 2026-12-05
 
 - Compatibility: declare DeepSeek Harness 0.2.3-alpha.4 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.

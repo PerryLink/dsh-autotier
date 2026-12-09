@@ -13,7 +13,7 @@
 
 अंतिम सत्यापन: DeepSeek Harness.
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-09).
 
 ## रखरखाव स्थिति: 🧊 फ़्रीज़
 
@@ -56,8 +56,7 @@ DeepSeek Harness के लिए स्वचालित मॉडल-स्�
 **npm चैनल**
 
 ```bash
-npm i -g dsh1024
-dsh1024 plugin --profile web add dsh-autotier
+dsh plugin --profile web add dsh-autotier
 ```
 
 **git चैनल**
@@ -124,10 +123,11 @@ profile की है, इस प्लगइन की नहीं; पंक�
 | `@deepseek-ai/dsh` `0.1.2-rc.1` | अब समर्थित नहीं; वह लाइन उस `SettingsForms` अनुबंध से पुरानी है जिस पर यह प्लगइन अब लक्ष्य करता है |
 | `@deepseek-ai/dsh` `0.1.5-rc.2` | अब समर्थित नहीं; उसका `settings.register` / `settings/updated` अनुबंध upstream में हटा दिया गया |
 | `@deepseek-ai/dsh` `0.1.6-alpha.2` | अब समर्थित नहीं; वही हटाव, `SettingsForms` वाली पहली लाइन |
-| `@deepseek-ai/dsh` `0.1.7-rc.2` | **आवश्यक**; मेल खाते checkout (`typecheck`) और प्रकाशित पैकेजों (`typecheck:ci`, 214 टेस्ट) दोनों पर सत्यापित |
-| `@deepseek-ai/cordis` `^4.0.3`, `@deepseek-ai/cosmokit` `^1.8.4`, `@deepseek-ai/schemastery` `^3.18.3` | peer आधार |
+| `@deepseek-ai/dsh` `0.1.7-rc.2` | संगत (पुरानी लाइन); उसके checkout पर सत्यापित |
+| `@deepseek-ai/dsh` `0.2.3-alpha.4` | **आवश्यक**; मेल खाते checkout (`typecheck`) और प्रकाशित पैकेजों (`typecheck:ci`, पूरा टेस्ट सूट) दोनों पर सत्यापित |
+| `@deepseek-ai/cordis` `^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`, `@deepseek-ai/cosmokit` `^1.8.4`, `@deepseek-ai/schemastery` `^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` | peer आधार |
 
-peer ranges चारों प्रकाशित लाइनें स्पष्ट रूप से लिखती हैं (`>=0.1.6-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0`), क्योंकि जिस range का एकमात्र prerelease comparator
+peer ranges पाँचों प्रकाशित लाइनें स्पष्ट रूप से लिखती हैं (`>=0.1.6-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0`), क्योंकि जिस range का एकमात्र prerelease comparator
 पुराने tuple पर हो वह बाद के alpha को स्वीकार नहीं करता। हर प्रकाशन-लहर पर
 रिफ़्रेश होता है। घोषित range जानबूझकर सत्यापित range से व्यापक है: यह दर्ज करती
 है कि manifest क्या स्वीकार करता है, यह नहीं कि क्या परखा गया।
@@ -176,8 +176,7 @@ dsh plugin --profile web add github:PerryLink/dsh-autotier
 ```
 
 ```bash
-npm i -g dsh1024
-dsh1024 plugin --profile web add dsh-autotier
+dsh plugin --profile web add dsh-autotier
 ```
 
 फिर harness शुरू करें (या पुनः आरंभ करें)। पंक्ति आपके
@@ -312,13 +311,18 @@ pill और कार्ड का सेलेक्टर लिखते ह�
 
 - **फ़ाइलें** — प्लगइन साझा settings सेवा (`autotier` namespace) के अलावा कुछ
   नहीं पढ़ता या लिखता।
-- **नेटवर्क** — एकमात्र आउटबाउंड ट्रैफ़िक जज कॉल है, जो सामान्य `ctx.llm` मार्ग
-  और कॉन्फ़िगर किए गए provider से जाता है।
-- **सत्र लॉग** — प्लगइन कोई अपना सत्र इवेंट नहीं जोड़ता। रूटिंग का निशान प्लगइन
-  logger और लाइव `autotier/tier-changed` बस इवेंट है; एकमात्र जोड़ तब होता है जब
-  plan-mode सेवा अनुपलब्ध हो और `plan/mode` फ़ॉलबैक लिखा जाए। `0.1.2-alpha.1` से
-  अपने इवेंट प्रकार fail-closed हैं, इसलिए प्लगइन का कोई स्थायी रिकॉर्ड नहीं लिखा
-  जाता।
+- **नेटवर्क और गोपनीयता** — एकमात्र आउटबाउंड ट्रैफ़िक कम-विश्वास वाले turn का जज
+  कॉल है: यह नवीनतम उपयोगकर्ता संदेश के **पहले 2,000 अक्षर** (`text.slice(0, 2_000)`,
+  बिना redaction) वर्गीकरण prompt में डालकर `tiers.cheap.provider` पर
+  `intent.judge.model` वाले मॉडल को भेजता है; वह खाली हो तो id में `flash` वाला
+  पहला मॉडल, और न मिले तो सूची का पहला मॉडल। यह आउटबाउंड बंद करने के लिए
+  `intent.judge.enabled: false` रखें; रूटिंग फिर केवल नियतात्मक परत पर चलेगी।
+  चैट में रहस्य न चिपकाएँ — यह पाठ मशीन से बाहर जाता है।
+- **सत्र लॉग** — जज कॉल स्थायी सत्र लॉग में `source.kind: 'dsh-autotier'`,
+  `form: 'notice'` वाली एक प्रविष्टि जोड़ती है (उसकी सामग्री वर्गीकरण prompt है,
+  जिसमें 2,000 अक्षरों का अंश शामिल है)। प्लगइन अन्य कोई अपना सत्र इवेंट नहीं
+  जोड़ता: रूटिंग का निशान logger और लाइव `autotier/tier-changed` इवेंट है, और
+  दूसरा एकमात्र जोड़ plan-mode सेवा अनुपलब्ध होने पर `plan/mode` फ़ॉलबैक है।
 - **रहस्य** — यह प्लगइन कोई क्रेडेंशियल नहीं पढ़ता, दर्ज नहीं करता, संग्रह नहीं करता।
 
 ## सुरक्षा सीमाएँ
@@ -362,7 +366,7 @@ pill और कार्ड का सेलेक्टर लिखते ह�
 ```bash
 pnpm install
 pnpm run typecheck      # स्थानीय harness checkout के type faces के विरुद्ध
-pnpm run typecheck:ci   # प्रकाशित 0.1.7-rc.2 faces के विरुद्ध (CI यही चलाता है)
+pnpm run typecheck:ci   # प्रकाशित 0.2.3-alpha.4 faces के विरुद्ध (CI यही चलाता है)
 pnpm test
 pnpm run build
 pnpm run verify:self-contained

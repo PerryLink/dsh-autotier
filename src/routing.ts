@@ -247,7 +247,7 @@ export class AutotierRouter {
     // The decision object is the generation token: a newer input replaces
     // `state.decision`, and a stale judge answer must not overwrite it.
     const generation = local
-    const task = runJudge(this.ctx, config, text, signal).then((outcome) => {
+    const task = runJudge(this.ctx, config, text, signal, this.preflight).then((outcome) => {
       if (this.disposed) return
       noteJudgeCall(state, Date.now(), outcome.ok)
       if (state.decision !== generation) return

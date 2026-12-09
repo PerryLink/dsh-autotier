@@ -18,6 +18,7 @@ import {
 } from '@deepseek-ai/dsh-llm'
 import type { ResolvedConfig } from './config.ts'
 import type { Scenario, TierId } from './types.ts'
+import { RoutePreflight } from './preflight.ts'
 
 /**
  * This plugin's own message-source kind.
@@ -125,6 +126,9 @@ export function parseJudgeLabel(answer: string): Scenario | undefined {
  * @param config - the resolved configuration.
  * @param text - the newest user message text.
  * @param signal - the turn's abort signal; the judge adds its own timeout.
+ * @param preflight - the router's shared route pre-flight; when omitted, a
+ *   local one is created so the judge still consults the live adapter before
+ *   sending `reasoningEffort`.
  * @returns the outcome; a failure is reported, never thrown.
  */
 export async function runJudge(
@@ -132,9 +136,15 @@ export async function runJudge(
   config: ResolvedConfig,
   text: string,
   signal: AbortSignal,
+  preflight?: RoutePreflight,
 ): Promise<JudgeOutcome> {
   const route = await resolveJudgeRoute(ctx, config)
   if (route === undefined) return { ok: false, scenario: undefined, tier: undefined, detail: 'no judge model available' }
+  // The same pre-flight the tier landings use: a reasoning-only gateway that
+  // never declared an effort vocabulary must not receive `reasoningEffort`
+  // (issue #11: `off` came back as HTTP 400 and the judge returned no label).
+  const checker = preflight ?? new RoutePreflight({ ctx, onDegrade: () => {} })
+  const effort = await checker.effortFor(route.provider, route.model, config.intent.judge.effort)
   const labels = JUDGE_LABELS.map(entry => entry.label).join(', ')
   const prompt = [
     'Classify the user request into exactly one label.',
@@ -163,7 +173,8 @@ export async function runJudge(
     // Thinking off: on the DeepSeek line thinking mode defaults to enabled at
     // `high` effort, so a 16-token budget would be consumed by the reasoning
     // tokens before the label arrives (usually surfacing as a 2s timeout).
-    reasoningEffort: ReasoningEffortId(config.intent.judge.effort),
+    // The field is omitted entirely when the model did not declare the effort.
+    ...(effort === undefined ? {} : { reasoningEffort: ReasoningEffortId(effort) }),
     signal: fused,
   }
   const assembler = new BlockAssembler()

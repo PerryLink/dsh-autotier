@@ -13,7 +13,7 @@ Current version `0.2.24`.
 
 Pick the right model tier per task automatically instead of switching models by hand.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-09).
 
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -81,8 +81,6 @@ escalate to the strong tier with a TTL fallback.
 
 ```bash
 dsh plugin --profile web add dsh-autotier
-npm i -g dsh1024
-dsh1024 plugin --profile web add dsh-autotier
 ```
 
 **git channel**
@@ -145,12 +143,13 @@ deterministic guard, and repeated failures escalate to the strong tier for a TTL
 | `@deepseek-ai/dsh` `0.1.2-rc.1` | no longer supported; that line predates the `SettingsForms` contract this plugin now targets |
 | `@deepseek-ai/dsh` `0.1.5-rc.2` | no longer supported; the `settings.register` / `settings/updated` contract it exposes was removed upstream |
 | `@deepseek-ai/dsh` `0.1.6-alpha.2` | no longer supported; same removal, first line to ship `SettingsForms` |
-| `@deepseek-ai/dsh` `0.1.7-rc.2` | compatible; verified on the 0.1.7 line |
-| `@deepseek-ai/dsh` `0.2.2-rc.1` | **required**; verified against the published packages (`typecheck:ci`, 214 tests) and a real Loader composition |
-| `@deepseek-ai/dsh` `0.2.1-rc.2` | compatible; routing uses the `agent/request` waterfall, which that line still allows to change the route |
-| `@deepseek-ai/cordis` `^4.0.3`, `@deepseek-ai/cosmokit` `^1.8.4`, `@deepseek-ai/schemastery` `^3.18.3` | peer baseline |
+| `@deepseek-ai/dsh` `0.1.7-rc.2` | compatible (old line); verified on its checkout |
+| `@deepseek-ai/dsh` `0.2.2-rc.1` | compatible; verified against the published packages |
+| `@deepseek-ai/dsh` `0.2.3-alpha.4` | **required**; verified against the published packages (`typecheck:ci`, the full test suite) and a real Loader composition |
+| `@deepseek-ai/dsh` `0.2.1-rc.2` | compatible; the routing seam (`agent.model.select`) is available on that line |
+| `@deepseek-ai/cordis` `^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`, `@deepseek-ai/cosmokit` `^1.8.4`, `@deepseek-ai/schemastery` `^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` | peer baseline |
 
-Peer ranges name all published lines explicitly (`>=0.1.6-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0`), because a semver range whose only prerelease
+Peer ranges name all published lines explicitly (`>=0.1.6-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0`), because a semver range whose only prerelease
 comparator sits on an earlier version tuple does not admit a later alpha.
 They are refreshed per published wave. The declared range is deliberately wider
 than the verified one: it documents what the manifest accepts, not what has been
@@ -212,8 +211,6 @@ dsh plugin --profile web add github:PerryLink/dsh-autotier
 
 ```bash
 dsh plugin --profile web add dsh-autotier
-npm i -g dsh1024
-dsh1024 plugin --profile web add dsh-autotier
 ```
 
 Then start (or restart) the harness. The row is appended to your profile's
@@ -350,13 +347,20 @@ give the same behaviour two owners.
   host's: a value saved on the Plugins page is persisted by the Host into the
   active profile patch, and this plugin only reads the live snapshot it is
   handed.
-- **Network** — the only outbound traffic is the judge call, which goes through
-  the normal `ctx.llm` path and the configured provider.
-- **Session log** — the plugin appends no custom session events. The routing
-  trail is the plugin logger plus the live `autotier/tier-changed` bus event;
-  the only append it makes is the `plan/mode` fallback when the plan-mode
-  service is absent. Custom event types are fail-closed on `0.1.2-alpha.1` and
-  later, so no durable plugin-owned record is written.
+- **Network & privacy** — the only outbound traffic is the judge call on
+  low-confidence turns: it puts the **first 2,000 characters** of the newest
+  user message (`text.slice(0, 2_000)`, no redaction) into the classification
+  prompt and sends it to the provider in `tiers.cheap.provider`, using
+  `intent.judge.model` when set, else the first catalog model id containing
+  `flash`, else the first model. To disable this outbound call entirely, set
+  `intent.judge.enabled: false`; routing then falls back to the deterministic
+  rule layer. Do not paste secrets into chat — this text leaves the machine.
+- **Session log** — the judge call appends one `source.kind: 'dsh-autotier'`,
+  `form: 'notice'` entry to the durable session log (its content is the
+  classification prompt, including the 2,000-character excerpt). The plugin
+  appends no other custom session events: the routing trail is the plugin
+  logger plus the live `autotier/tier-changed` bus event, and the only other
+  append is the `plan/mode` fallback when the plan-mode service is absent.
 - **Secrets** — no credential is read, logged or stored by this plugin.
 
 ## Security boundaries
@@ -402,7 +406,7 @@ give the same behaviour two owners.
 ```bash
 pnpm install
 pnpm run typecheck      # against the local harness checkout type faces
-pnpm run typecheck:ci   # against the published 0.1.7-rc.2 faces (what CI runs)
+pnpm run typecheck:ci   # against the published 0.2.3-alpha.4 faces (what CI runs)
 pnpm test
 pnpm run build
 pnpm run verify:self-contained
@@ -421,7 +425,7 @@ plus the Loader's `loader/volatile-update` event.
 
 ## Interoperability with other DSH plugins
 
-Verified against **DSH `0.2.2-rc.1`** and the high-star plugin set surveyed on 2026-10-05.
+Verified against **DSH `0.2.3-alpha.4`** and the high-star plugin set surveyed on 2026-10-05.
 
 This plugin **does not interfere** with other plugins, including the widely installed high-star ones:
 

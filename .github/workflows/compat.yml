@@ -49,10 +49,10 @@ jobs:
   profile:
     strategy:
       fail-fast: false
-      # Both published harness lines this plugin declares compatible: the rc
-      # line npm installs by default and the alpha line the checkout tracks.
+      # Published harness lines this plugin declares compatible, including the
+      # 0.2.3-alpha.4 line the checkout and devDependencies track.
       matrix:
-        dsh: ['0.1.6-alpha.2', '0.1.7-alpha.2']
+        dsh: ['0.1.6-alpha.2', '0.1.7-alpha.2', '0.2.3-alpha.4']
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
