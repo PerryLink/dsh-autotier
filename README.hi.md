@@ -13,7 +13,7 @@
 
 अंतिम सत्यापन: DeepSeek Harness.
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 ## रखरखाव स्थिति: 🧊 फ़्रीज़
 
