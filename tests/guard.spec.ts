@@ -7,6 +7,7 @@
 
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
+import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
 import CommandRuntime from '@deepseek-ai/dsh-commands'
 import SessionStore from '@deepseek-ai/dsh-session-store'
 import { createSession } from './create-session.ts'
@@ -121,6 +122,7 @@ describe('guard verdicts', () => {
 async function mountGuard(config: Parameters<typeof plugin.apply>[1] = {}) {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(MemorySessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)

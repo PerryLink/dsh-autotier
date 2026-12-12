@@ -9,6 +9,7 @@
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
 import AgentRegistry from '@deepseek-ai/dsh-agent'
+import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
 import SessionStore from '@deepseek-ai/dsh-session-store'
 import { createSession } from './create-session.ts'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
@@ -45,6 +46,7 @@ class FakeDefaultModel {
 async function mount() {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(MemorySessionDataService)
   // 0.2.2: `AgentRegistry` statically injects `sessionProjections`, so the
   // registry must exist before it mounts or the agent registry never applies.
   await ctx.plugin(SessionProjectionRegistry)
@@ -164,6 +166,7 @@ describe('SelectionSync', () => {
   it('is a no-op without the default-model service', async () => {
     const ctx = new Context()
     await ctx.plugin(SessionStore)
+    await ctx.plugin(MemorySessionDataService)
     await ctx.plugin(SessionProjectionRegistry)
     await ctx.plugin(AgentRegistry)
     try {

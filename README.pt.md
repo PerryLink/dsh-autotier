@@ -13,7 +13,7 @@
 
 Última verificação: DeepSeek Harness.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-09).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 ## Estado de manutenção: 🧊 CONGELADO
 

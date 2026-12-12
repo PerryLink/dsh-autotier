@@ -11,6 +11,7 @@
 
 import { Context } from '@deepseek-ai/cordis'
 import type { Agent } from '@deepseek-ai/dsh-agent'
+import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
 import CommandRuntime from '@deepseek-ai/dsh-commands'
 import SessionStore from '@deepseek-ai/dsh-session-store'
 import { createSession } from './create-session.ts'
@@ -40,6 +41,7 @@ const MODELS: Record<string, { id: string; name: string; inputModalities: string
 async function mount(llm?: { listProviders: () => { id: string }[]; listModels: (provider: string) => Promise<{ id: string; name: string; inputModalities: string[] }[]> }) {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  await ctx.plugin(MemorySessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)

@@ -97,7 +97,7 @@ async function createLoopHarness(config: Parameters<typeof autotier.apply>[1] = 
   await mountAgentLoopTestDependencies(ctx)
   await ctx.plugin(CommandRuntime)
   await ctx.plugin(MemorySettings)
-  await ctx.plugin(AgentLoop, { agents: [] })
+  await ctx.plugin(AgentLoop)
   const adapter = new RecordingAdapter()
   ctx.llm.registerAdapter(['mock'], adapter)
   const pluginFiber = await ctx.plugin(autotier as unknown as import('@deepseek-ai/cordis').Plugin, {

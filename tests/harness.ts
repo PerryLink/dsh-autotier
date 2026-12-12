@@ -16,6 +16,7 @@
 
 import { Context, Service } from '@deepseek-ai/cordis'
 import type { Fiber, Plugin } from '@deepseek-ai/cordis'
+import { MemorySessionDataService } from '@deepseek-ai/dsh-agent-loop-testkit'
 import CommandRuntime from '@deepseek-ai/dsh-commands'
 import SessionStore from '@deepseek-ai/dsh-session-store'
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
@@ -89,6 +90,9 @@ export interface AutotierHarness {
 export async function createHarness(config: AutotierConfig = {}): Promise<AutotierHarness> {
   const ctx = new Context()
   await ctx.plugin(SessionStore)
+  // 0.3.0: the projection registry statically injects `sessionData`, so the
+  // provider mounts before it and every SessionData binds it at construction.
+  await ctx.plugin(MemorySessionDataService)
   await ctx.plugin(SessionProjectionRegistry)
   await ctx.plugin(SystemPrompt)
   await ctx.plugin(ToolRuntime)
