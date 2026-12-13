@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.30] - 2026-12-13
+
+### Changed
+
+- **The README hero is now a real DSH Web UI screenshot.** `docs/assets/dsh-autotier-hero-real.png` is a 1440×900 screenshot captured on `dsh-v0.3.0-rc.1` (2026-12-13) from a fresh isolated profile: the Plugins page with the plugin-registered **AutoTier** page open — routing mode `Auto`, the read-only tier landings (strong `deepseek-official/deepseek-v4-pro` @high, cheap and vision `deepseek-official/deepseek-flash`), the live session state and the model catalog, rendered only after the `tier/status` and `tier/catalog` Remote calls answer. The composer pill (`conversation.input.left`) was exercised in the same run: one click cycles `auto -> strong` and three more return to `auto`, each a real session-scope `tier/setMode` round trip. All five READMEs reference the real screenshot and label it as such; the old synthetic hero WebPs/PNG stay in `docs/assets/` but are no longer referenced. `screenshots.json` and `capture.json` now record `real: true`, the capture commands, the Playwright selectors and the rendered assertions. The two READMEs that carry a version stamp (zh/en) were refreshed to `0.2.30`, closing their drift from `0.2.24`. No code/API change.
+
 ## [0.2.29] - 2026-12-12
 
 - Compatibility: verify against DeepSeek Harness 0.3.0-rc.1 and refresh the five-language README verification stamps; declared ranges are aligned to 0.3.0-rc.1 (engines.dsh/peers only gain >=0.3.0-0 <0.4.0-0 where the previous range did not already admit it).

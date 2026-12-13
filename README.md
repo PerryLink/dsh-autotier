@@ -1,15 +1,14 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-zh-light.webp" width="100%" alt="dsh-autotier：意图进来、档位出去——强档规划、弱档实施，无需手动切换模型">
-</picture>
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-real.png" width="100%" alt="DSH Web UI 真实截图：dsh-autotier 在插件页注册的 AutoTier 设置页（路由模式、档位落点、会话状态、模型目录）">
 
 # dsh-autotier
 
-当前版本 `0.2.24`。
+当前版本 `0.2.30`。
 
 </div>
+
+*DSH Web UI 真实截图：dsh-autotier 在「插件」页注册的 AutoTier 设置页（路由模式、档位落点、实时会话状态与模型目录；1440×900，dsh-v0.3.0-rc.1，采集于 2026-12-13）。*
 
 > 🧊 **2026-10-31 起冻结，维护模式。** 不再新增功能；只做安全与依赖修复。
 
@@ -56,7 +55,7 @@ DeepSeek Harness 的自动模型分档路由：一条用户指令进来，一个
 
 ![dsh-autotier 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出程序化拼帧生成，不是真实截图；上方 hero PNG 为 DSH Web UI 真实截图。*
 
 一条用户指令进来，插件先用确定性信号（消息文本、工具名、是否带图、对话长度）判意图；
 有把握时规则层直接定档，低置信才请一次廉价裁判模型。复杂意图落在**强档**先规划，

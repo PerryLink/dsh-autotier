@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-en-light.webp" width="100%" alt="dsh-autotier: एक निर्देश अंदर, एक स्तर-निर्णय बाहर — strong योजना बनाता है, cheap लागू करता है, मॉडल हाथ से बदलने की ज़रूरत नहीं">
-</picture>
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-real.png" width="100%" alt="DSH वेब UI का असली स्क्रीनशॉट: dsh-autotier द्वारा प्लगइन पेज पर रजिस्टर किया गया AutoTier पेज (रूटिंग मोड, टियर लैंडिंग, सत्र स्थिति, मॉडल कैटलॉग)">
 
 # dsh-autotier
 
 </div>
+
+*DSH वेब UI का असली स्क्रीनशॉट: dsh-autotier द्वारा प्लगइन पेज पर रजिस्टर किया गया AutoTier पेज (रूटिंग मोड, टियर लैंडिंग, लाइव सत्र स्थिति और मॉडल कैटलॉग; 1440×900, dsh-v0.3.0-rc.1, 2026-12-13 को कैप्चर किया गया)।*
 
 > 🧊 **2026-10-31 से फ़्रीज़। रखरखाव मोड।** कोई नई सुविधा नहीं; केवल सुरक्षा और निर्भरता सुधार।
 
@@ -114,7 +113,7 @@ profile की है, इस प्लगइन की नहीं; पंक�
 
 ![dsh-autotier का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप (Illustrative mockup): इस रिपॉज़िटरी के असली कमांड आउटपुट से प्रोग्रामेटिक रूप से जोड़े गए फ़्रेम — यह स्क्रीनशॉट नहीं है। ऊपर का हीरो PNG DSH वेब UI का असली स्क्रीनशॉट है।*
 
 ## संगतता
 

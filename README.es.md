@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-en-light.webp" width="100%" alt="dsh-autotier: entra una instrucción y sale una decisión de nivel — strong planifica, cheap implementa, sin cambiar de modelo a mano">
-</picture>
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-real.png" width="100%" alt="Captura real de la interfaz web de DSH: la página AutoTier que dsh-autotier registra en la página de plugins (modo de enrutamiento, destinos por nivel, estado de la sesión y catálogo de modelos)">
 
 # dsh-autotier
 
 </div>
+
+*Captura real de la interfaz web de DSH: la página AutoTier que dsh-autotier registra en la página de plugins (modo de enrutamiento, destinos por nivel, estado de la sesión en vivo y catálogo de modelos; 1440×900, dsh-v0.3.0-rc.1, capturada el 2026-12-13).*
 
 > 🧊 **CONGELADO — 2026-10-31. Modo mantenimiento.** Sin nuevas funciones; solo correcciones de seguridad y dependencias.
 
@@ -116,7 +115,7 @@ al nivel strong durante un TTL.
 
 ![dsh-autotier: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-demo.gif)
 
-*Repetición animada de una ejecución real registrada en este repositorio.*
+*Maqueta ilustrativa (Illustrative mockup): fotogramas ensamblados programáticamente a partir de la salida real de comandos de este repositorio; no es una captura de pantalla. El PNG de cabecera de arriba sí es una captura real de la interfaz web de DSH.*
 
 ## Compatibilidad
 

@@ -1,14 +1,71 @@
 [
   {
-    "path": "docs/assets/dsh-autotier-hero.png",
+    "path": "docs/assets/dsh-autotier-hero-real.png",
     "kind": "hero",
-    "alt": "dsh-autotier terminal output",
-    "caption": "Real dsh-autotier test run; 214 tests passed."
+    "alt": "Real screenshot of the DSH Web UI: the AutoTier page dsh-autotier registers on the Plugins page — routing mode (Auto), the read-only tier landings (strong deepseek-v4-pro @high, cheap and vision deepseek-flash), the live session state and the model catalog",
+    "caption": "Real screenshot of the DSH Web UI: the AutoTier page dsh-autotier registers on the Plugins page (Plugins → Built-in plugin settings → AutoTier; 1440×900, dsh-v0.3.0-rc.1, captured 2026-12-13).",
+    "real": true,
+    "illustrative": false,
+    "capturedAt": "2026-12-13",
+    "dshVersion": "dsh-v0.3.0-rc.1",
+    "viewport": "1440x900",
+    "sha256": "2438b0629fe8f7d7a05e0bedefb0677996b019cfa402f4214778e0f7e45babdd",
+    "command": "DSH_HOME=<isolated profile> dsh plugin --profile web add <repo> && DSH_HOME=<isolated profile> dsh web --no-open --port 3163",
+    "selector": "[data-plugin-item-detail=\"autotier\"] [data-dsh-autotier].datr-section",
+    "notes": "The page view only paints after the tier/status and tier/catalog Remote calls answer, so the rendered form proves the Remote namespace mounted and answered. The composer pill (conversation.input.left) in the same run rendered \"Auto\" and cycled auto→strong→…→auto on click. capture.json records the full assertion list."
   },
   {
     "path": "docs/assets/dsh-autotier-demo.gif",
     "kind": "demo",
     "alt": "Animated dsh-autotier terminal session",
-    "caption": "The same run, assembled line by line."
+    "caption": "Illustrative mockup: frames assembled from a real run in this repository.",
+    "real": false,
+    "illustrative": true,
+    "notes": "Synthetic animation rendered from real command output; it is not a screenshot. The hero PNG above is a real DSH Web UI screenshot."
+  },
+  {
+    "path": "docs/assets/dsh-autotier-hero.png",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-autotier hero",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
+  },
+  {
+    "path": "docs/assets/dsh-autotier-hero-zh-light.webp",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-autotier banner (zh, light)",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
+  },
+  {
+    "path": "docs/assets/dsh-autotier-hero-zh-dark.webp",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-autotier banner (zh, dark)",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
+  },
+  {
+    "path": "docs/assets/dsh-autotier-hero-en-light.webp",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-autotier banner (en, light)",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
+  },
+  {
+    "path": "docs/assets/dsh-autotier-hero-en-dark.webp",
+    "kind": "hero",
+    "alt": "Archived synthetic dsh-autotier banner (en, dark)",
+    "caption": "Superseded synthetic hero, kept for history; the READMEs reference the real screenshot instead.",
+    "real": false,
+    "illustrative": true,
+    "retired": true
   }
 ]

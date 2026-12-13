@@ -1,13 +1,10 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-en-light.webp" width="100%" alt="dsh-autotier: one instruction in, one tier decision out — strong plans, cheap implements, no manual model switching">
-</picture>
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-real.png" width="100%" alt="Real DSH Web UI screenshot: the AutoTier page dsh-autotier registers on the Plugins page (routing mode, tier landings, session state, model catalog)">
 
 # dsh-autotier
 
-Current version `0.2.24`.
+Current version `0.2.30`.
 
 **Automatic model-tier routing for DeepSeek Harness: one user instruction enters, one tier decision comes out — no manual model switching.**
 
@@ -37,6 +34,8 @@ dsh plugin --profile <name> add dsh-autotier
 ```
 
 </div>
+
+*Real DSH Web UI screenshot: the AutoTier page dsh-autotier registers on the Plugins page (routing mode, tier landings, live session state and the model catalog; 1440×900, dsh-v0.3.0-rc.1, captured 2026-12-13).*
 
 <sub>Community plugin, not affiliated with DeepSeek. Canonical repository: <https://github.com/PerryLink/dsh-autotier> (Gitee is a mirror).</sub>
 
@@ -203,7 +202,7 @@ optional and only makes the router's decisions visible to the model (see
 
 ![dsh-autotier: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: frames assembled programmatically from real command output in this repository — not a screenshot. The hero PNG above is a real DSH Web UI screenshot.*
 
 ```sh
 dsh plugin --profile web add github:PerryLink/dsh-autotier

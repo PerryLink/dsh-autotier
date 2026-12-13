@@ -1,16 +1,69 @@
 {
   "schema": "dsh-capture/v1",
   "repository": "dsh-autotier",
+  "kind": "real-screenshot",
+  "real": true,
+  "capturedAt": "2026-12-13",
+  "dshVersion": "dsh-v0.3.0-rc.1 (UI build 0.3.0-rc.1-bb6cdc3-dirty)",
+  "surface": "Plugins page -> Built-in plugin settings -> AutoTier item page (plugins.item, id autotier; view \"page\")",
+  "environment": {
+    "hostCheckout": "/home/yy/deepseek-harness (read-only; the CLI ran as node --import tsx/esm apps/cli/src/bin.ts)",
+    "dshHome": "fresh isolated mktemp profile under /tmp (not the user's DSH_HOME)",
+    "profile": "web",
+    "install": "DSH_HOME=<isolated> dsh plugin --profile web add /mnt/d/Projects/dsh/plugins/dsh-autotier",
+    "server": "DSH_HOME=<isolated> dsh web --no-open --port 3163",
+    "browser": "Playwright Chromium headless, viewport 1440x900, deviceScaleFactor 1, --no-sandbox",
+    "network": "no model credentials configured; the routing mode is local session state, no prompt was sent"
+  },
+  "command": [
+    "DSH_HOME=<isolated> dsh plugin --profile web add /mnt/d/Projects/dsh/plugins/dsh-autotier",
+    "DSH_HOME=<isolated> dsh web --no-open --port 3163",
+    "playwright: goto <token URL from the start log> -> New Session -> choose workspace -> open session",
+    "playwright: click [data-dsh-autotier] (pill: auto -> strong), then click three more times back to auto",
+    "playwright: sidebar Plugins -> [data-plugin-item=\"autotier\"] -> screenshot"
+  ],
   "storyboard": [
-    "$ pnpm test"
+    "goto the tokenized web URL and dismiss the first-run continuation dialogs",
+    "New Session -> Choose workspace -> /tmp (capture workspace) -> Open",
+    "the composer pill button[data-dsh-autotier] renders in conversation.input.left with text \"Auto\", tone auto",
+    "click the pill once: text \"Strong\", data-tone=\"strong\", title \"mode=strong · override=strong\" (a real session-scope write over tier/setMode)",
+    "click three more times: the four-step cycle returns to \"Auto\" with no override",
+    "sidebar Plugins -> Built-in plugin settings -> AutoTier card -> item detail page",
+    "screenshot the 1440x900 viewport"
   ],
-  "commands": [
-    "pnpm test"
+  "selectors": {
+    "pluginsNav": "button:has-text(\"Plugins\") in the sidebar",
+    "itemCard": "[data-plugin-item=\"autotier\"]",
+    "itemCardSummary": "[data-plugin-item=\"autotier\"] [data-dsh-autotier]",
+    "itemDetail": "[data-plugin-item-detail=\"autotier\"]",
+    "itemDetailPage": "[data-plugin-item-detail=\"autotier\"] [data-dsh-autotier].datr-section",
+    "modeSelect": "[data-plugin-item-detail=\"autotier\"] select",
+    "composerPill": "button[data-dsh-autotier] (in the conversation.input.left slot)"
+  },
+  "assertions": [
+    "the Plugins page lists the plugin-contributed AutoTier item inside the \"Built-in plugin settings\" group; the item summary renders the live routing summary \"Auto · Strong tier: deepseek-official/deepseek-v4-pro @high · Cheap tier: deepseek-official/deepseek-flash · Vision tier: deepseek-official/deepseek-flash\"",
+    "opening the item renders [data-plugin-item-detail=\"autotier\"] and the page view [data-dsh-autotier].datr-section at 960x480 inside the 1440x900 viewport",
+    "the routing-mode select reads \"auto\" and is enabled (a session is open, so the session-scoped control is bound); its options are Auto / Strong / Cheap / Delegated / Off",
+    "the read-only tier landings render the live host catalog: strong = deepseek-official/deepseek-v4-pro @high (effort high), cheap = deepseek-official/deepseek-flash, vision = deepseek-official/deepseek-flash",
+    "the session-state rows read \"Session override: Follows configuration\", \"Last applied tier: none yet\", \"Guard denials: 0\", \"mode=auto\"",
+    "the model-catalog select renders \"Select a model\" and is populated from the live registered providers/models (display only)",
+    "the composer pill rendered in conversation.input.left with text \"Auto\" and data-tone=\"auto\"; one click changed it to \"Strong\" (data-tone=\"strong\", title \"mode=strong · override=strong\"), and three further clicks returned it to \"Auto\" — the cycle is a real session-scope tier/setMode round trip",
+    "no [data-slot-error] element rendered; zero console errors and zero page errors during the capture"
   ],
-  "renderer": "plugins/_archive/growth/2026-10-17/asset-tools/render.mjs",
-  "size": {
-    "hero": "1280x720",
-    "gif": "960x540",
-    "gifSeconds": 4
-  }
+  "assets": {
+    "hero": "docs/assets/dsh-autotier-hero-real.png",
+    "heroSize": "1440x900",
+    "heroBytes": 98161,
+    "heroSha256": "2438b0629fe8f7d7a05e0bedefb0677996b019cfa402f4214778e0f7e45babdd",
+    "superseded": [
+      "docs/assets/dsh-autotier-hero-zh-light.webp",
+      "docs/assets/dsh-autotier-hero-zh-dark.webp",
+      "docs/assets/dsh-autotier-hero-en-light.webp",
+      "docs/assets/dsh-autotier-hero-en-dark.webp",
+      "docs/assets/dsh-autotier-hero.png"
+    ],
+    "note": "The superseded synthetic banners are kept in docs/assets/ as archived illustrative mockups and are no longer referenced by the READMEs."
+  },
+  "blockedSurfaces": [],
+  "notes": "The hero is a real framebuffer capture of the running DSH Web UI at 1440x900 (no mockup rendering, no DOM/CSS overrides). Both declared surfaces were reachable on dsh-v0.3.0-rc.1: the composer pill (conversation.input.left, id tier-pill) in a live session and the Plugins-page item (plugins.item, id autotier). The hero uses the richer plugins.item page; the pill state is recorded in the assertions above. The isolated profile had no model credentials, so no model call was made; every value in the frame comes from the plugin's live Remote calls and the host's own catalog."
 }
