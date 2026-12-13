@@ -4,13 +4,13 @@
 
 # dsh-autotier
 
+Versión actual `0.2.30`.
+
 </div>
 
 *Captura real de la interfaz web de DSH: la página AutoTier que dsh-autotier registra en la página de plugins (modo de enrutamiento, destinos por nivel, estado de la sesión en vivo y catálogo de modelos; 1440×900, dsh-v0.3.0-rc.1, capturada el 2026-12-13).*
 
 > 🧊 **CONGELADO — 2026-10-31. Modo mantenimiento.** Sin nuevas funciones; solo correcciones de seguridad y dependencias.
-
-Última verificación: DeepSeek Harness.
 
 Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
