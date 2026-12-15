@@ -59,6 +59,22 @@ describe('guard verdicts', () => {
     expect(judge('write', { file_path: 'D:/repo/src/app.ts' }).action).toBe('allow')
   })
 
+  it('extracts paths from apply_patch patch text and relative protected paths', () => {
+    const patch = (path: string) => `*** Begin Patch
+*** Update File: ${path}
+@@
+-a
++b
+*** End Patch`
+    expect(judge('apply_patch', { input: patch('.dsh/settings.yaml') }).rule).toBe('protected-path')
+    expect(judge('apply_patch', { input: patch('src/package.json') }).rule).toBe('protected-path')
+    expect(judge('apply_patch', { input: patch('.github/workflows/ci.yml') }).rule).toBe('protected-path')
+    expect(judge('apply_patch', { input: patch('config/.env') }).rule).toBe('dotenv')
+    expect(judge('apply_patch', { input: patch('src/app.ts') }).action).toBe('allow')
+    expect(judge('write', { file_path: '.dsh/settings.yaml' }).rule).toBe('protected-path')
+    expect(judge('write', { file_path: 'D:/repo/.dsh/settings.yaml' }).rule).toBe('protected-path')
+  })
+
   it('never guards the strong tier', () => {
     expect(judge('bash', { command: 'rm -rf /' }, 'strong').action).toBe('allow')
     expect(judge('write', { file_path: '/home/u/.ssh/id_rsa' }, 'strong').action).toBe('allow')

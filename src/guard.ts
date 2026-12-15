@@ -104,12 +104,44 @@ function isProtectedPath(path: string, protectedPaths: readonly string[]): strin
       .map(segment => segment.replace(/[. ]+$/u, '').toLowerCase())
       .join('/')
   }
-  const normalized = normalize(path)
+  const normalized = normalize(path).replace(/^(?:\.\/)+/u, '')
   for (const entry of protectedPaths) {
     const needle = normalize(entry).replace(/^\.\//u, '')
-    if (normalized === needle || normalized.endsWith(`/${needle}`) || normalized.includes(`/${needle}/`)) return entry
+    if (normalized === needle
+      || normalized.startsWith(`${needle}/`)
+      || normalized.endsWith(`/${needle}`)
+      || normalized.includes(`/${needle}/`)) return entry
   }
   return undefined
+}
+
+/** Patch hunk headers whose payload names a filesystem target (`apply_patch`). */
+const PATCH_FILE_HEADER = /^\*\*\* (?:Add|Update|Delete) File: (.+?)\s*$/u
+const PATCH_MOVE_HEADER = /^\*\*\* Move to: (.+?)\s*$/u
+
+/** Every file path named by one `apply_patch`-format patch text. */
+function patchTargetPaths(patchText: string): string[] {
+  const paths: string[] = []
+  for (const line of patchText.split(/\r?\n/u)) {
+    const match = PATCH_FILE_HEADER.exec(line) ?? PATCH_MOVE_HEADER.exec(line)
+    const path = match?.[1]
+    if (path !== undefined && path !== '') paths.push(path)
+  }
+  return paths
+}
+
+/**
+ * Extract the filesystem targets of one call. Write-shaped tools may carry a
+ * direct path argument or upload a patch text (`apply_patch`'s `input`); a
+ * patch-only write must not look path-less to the guard, or every protected
+ * file could be edited on the cheap tier through the patch tool.
+ */
+function extractPaths(toolName: string, args: unknown): string[] {
+  if (!WRITE_TOOL_PATTERN.test(toolName)) return []
+  const direct = pick(args, STRICT_PATH_KEYS) ?? pick(args, LOOSE_PATH_KEYS)
+  if (direct !== undefined) return [direct]
+  const patchText = pick(args, ['input', 'patch', 'patchText', 'patch_text'])
+  return patchText === undefined ? [] : patchTargetPaths(patchText)
 }
 
 /** Whether a command or path is whitelisted (exact, or a path/word boundary prefix). */
@@ -147,13 +179,16 @@ export function evaluateToolCall(input: GuardInput): GuardVerdict {
   // The path axis only applies to tools that write: a `read` of package.json or
   // AGENTS.md is routine cheap-tier work, and upstream's rule set is explicit
   // that reads are never intercepted.
-  const path = WRITE_TOOL_PATTERN.test(input.toolName)
-    ? pick(input.args, STRICT_PATH_KEYS) ?? pick(input.args, LOOSE_PATH_KEYS)
-    : undefined
-  if (isWhitelisted(command ?? path, input.toolName, config.guard.whitelist)) {
+  const paths = extractPaths(input.toolName, input.args)
+  const whitelisted = command !== undefined
+    ? isWhitelisted(command, input.toolName, config.guard.whitelist)
+    : paths.length > 0
+      ? paths.every(path => isWhitelisted(path, input.toolName, config.guard.whitelist))
+      : isWhitelisted(undefined, input.toolName, config.guard.whitelist)
+  if (whitelisted) {
     return { action: 'allow', reason: '', rule: '', axis: 'none' }
   }
-  if (path !== undefined) {
+  for (const path of paths) {
     const protectedEntry = isProtectedPath(path, config.guard.protectedPaths)
     if (protectedEntry !== undefined) {
       return {
@@ -177,7 +212,7 @@ export function evaluateToolCall(input: GuardInput): GuardVerdict {
       }
     }
   }
-  if (path !== undefined) {
+  for (const path of paths) {
     const hit = matchPath(path)
     if (hit !== null) {
       return {

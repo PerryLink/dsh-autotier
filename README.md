@@ -4,7 +4,7 @@
 
 # dsh-autotier
 
-当前版本 `0.2.30`。
+当前版本 `0.2.31`。
 
 </div>
 
@@ -77,10 +77,10 @@ DeepSeek Harness 的自动模型分档路由：一条用户指令进来，一个
 | `@deepseek-ai/dsh` `0.1.5-rc.2` | 不再支持；它所暴露的 `settings.register` / `settings/updated` 契约已被上游删除 |
 | `@deepseek-ai/dsh` `0.1.6-alpha.2` | 不再支持；同一处删除，首个带 `SettingsForms` 的版本 |
 | `@deepseek-ai/dsh` `0.1.7-rc.2` | 兼容（旧线）；已对同版 checkout（`typecheck`）验证 |
-| `@deepseek-ai/dsh` `0.2.3-alpha.4` | **必需**；已对同版 checkout（`typecheck`）与已发布包（`typecheck:ci`、完整测试套件）验证 |
+| `@deepseek-ai/dsh` `0.3.0-rc.1` | **必需**；已对同版 checkout（`typecheck`）与已发布包（`typecheck:ci`、完整测试套件）验证 |
 | `@deepseek-ai/cordis` `^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`、`@deepseek-ai/cosmokit` `^1.8.4`、`@deepseek-ai/schemastery` `^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` | peer 基线 |
 
-peer 范围显式列出五条已发布线（`>=0.1.6-0 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0`）——因为仅含较早版本元组预发布比较符的 semver 范围无法接纳更晚的 alpha；
+peer 范围显式列出五条已发布线（`>=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.4.0-0 || >=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0`）——因为仅含较早版本元组预发布比较符的 semver 范围无法接纳更晚的 alpha；
 每次发布波同步刷新。声明的范围刻意宽于已验证范围：它记录清单接受什么，而不是测过什么。
 
 **本次发布是破坏性适配。** `0.1.6` 代宿主移除了本插件赖以构建的 settings **provider** 缝：
@@ -322,7 +322,7 @@ Error: dsh-autotier: config.tiers strong and cheap resolve to the same landing (
 ```bash
 pnpm install
 pnpm run typecheck      # 对照本地 harness checkout 的类型面
-pnpm run typecheck:ci   # 对照已发布的 0.2.3-alpha.4 类型面（CI 实际执行）
+pnpm run typecheck:ci   # 对照已发布的 0.3.0-rc.1 类型面（CI 实际执行）
 pnpm test
 pnpm run build
 pnpm run verify:self-contained
@@ -349,11 +349,11 @@ PerryLink。欢迎在 <https://github.com/PerryLink/dsh-autotier/issues> 提 iss
 Apache-2.0。见 [LICENSE](./LICENSE) 与
 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。
 
-**适用的 DSH 版本：** 已在 `dsh-v0.2.2-rc.4`（本构建所针对的宿主版本）上验证；要求 `>=0.1.7-alpha.1 <0.2.0`。
+**适用的 DSH 版本：** 已在 `dsh-v0.3.0-rc.1` 上验证；`engines.dsh` 为 `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0`；完整 peer 范围见兼容性表与 `docs/compatibility.md`。
 
 ## 与其他 DSH 插件的互操作
 
-已对照 **DSH `0.2.0-rc.2`**（本 README 面向的运行时）与 2026-10-05 实测的高星插件集验证。
+已对照 **DSH `0.3.0-rc.1`**（本 README 面向的运行时）与 2026-10-05 实测的高星插件集验证。
 
 本插件**不干扰**其他插件，包括广泛安装的高星插件：
 

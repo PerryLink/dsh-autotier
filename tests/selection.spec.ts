@@ -53,8 +53,14 @@ async function mount() {
   await ctx.plugin(AgentRegistry)
   const session = createSession(ctx)
   const agent = { id: session.id, session } as unknown as Agent
-  const registry = ctx.get('agents')
-  registry!.register(agent)
+  // DSH 0.3 renamed AgentRegistry.register(agent) to enter(agent); keep the
+  // fixture usable against both peer lines without changing what is tested.
+  const registry = ctx.get('agents') as unknown as {
+    enter?: (agent: Agent) => () => void
+    register?: (agent: Agent) => void
+  }
+  if (typeof registry.enter === 'function') registry.enter(agent)
+  else registry.register?.(agent)
   const defaultModel = new FakeDefaultModel()
   ctx.provide('agentDefaultModel', defaultModel as never)
   const states = new AgentStateStore()
