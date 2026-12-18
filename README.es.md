@@ -4,7 +4,7 @@
 
 # dsh-autotier
 
-Versión actual `0.2.31`.
+Versión actual `0.2.32`.
 
 </div>
 
@@ -12,7 +12,7 @@ Versión actual `0.2.31`.
 
 > 🧊 **CONGELADO — 2026-10-31. Modo mantenimiento.** Sin nuevas funciones; solo correcciones de seguridad y dependencias.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 ## Estado de mantenimiento: 🧊 CONGELADO
 
@@ -125,7 +125,7 @@ al nivel strong durante un TTL.
 | `@deepseek-ai/dsh` `0.1.5-rc.2` | ya no compatible; el contrato `settings.register` / `settings/updated` que expone fue eliminado aguas arriba |
 | `@deepseek-ai/dsh` `0.1.6-alpha.2` | ya no compatible; la misma eliminación, primera línea con `SettingsForms` |
 | `@deepseek-ai/dsh` `0.1.7-rc.2` | compatible (línea antigua); verificada en su checkout |
-| `@deepseek-ai/dsh` `0.3.0-rc.1` | **requerida**; verificada contra el checkout correspondiente (`typecheck`) y los paquetes publicados (`typecheck:ci`, la suite completa) |
+| `@deepseek-ai/dsh` `0.3.0-rc.4` | **requerida**; verificada contra el checkout correspondiente (`typecheck`) y los paquetes publicados (`typecheck:ci`, la suite completa) |
 | `@deepseek-ai/cordis` `^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`, `@deepseek-ai/cosmokit` `^1.8.4`, `@deepseek-ai/schemastery` `^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` | base de peers |
 
 Los rangos de peers nombran las cinco líneas publicadas (`>=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.4.0-0 || >=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0`), porque un rango cuyo único comparador de prerelease
@@ -377,7 +377,7 @@ comportamiento dos dueños.
 ```bash
 pnpm install
 pnpm run typecheck      # contra las caras de tipo del checkout local del harness
-pnpm run typecheck:ci   # contra las caras publicadas 0.3.0-rc.1 (lo que ejecuta CI)
+pnpm run typecheck:ci   # contra las caras publicadas 0.3.0-rc.4 (lo que ejecuta CI)
 pnpm test
 pnpm run build
 pnpm run verify:self-contained
@@ -407,7 +407,7 @@ Apache-2.0. Véase [LICENSE](./LICENSE) y
 
 ## Interoperabilidad con otros plugins de DSH
 
-Verificado contra **DSH `0.3.0-rc.1`** (el runtime para el que se publica este README) y el conjunto de plugins con más estrellas sondeado el 2026-10-05.
+Verificado contra **DSH `0.3.0-rc.4`** (el runtime para el que se publica este README) y el conjunto de plugins con más estrellas sondeado el 2026-10-05.
 
 Este plugin **no interfiere** con otros plugins, incluidos los de más estrellas:
 

@@ -4,13 +4,13 @@
 
 # dsh-autotier
 
-Current version `0.2.31`.
+Current version `0.2.32`.
 
 **Automatic model-tier routing for DeepSeek Harness: one user instruction enters, one tier decision comes out — no manual model switching.**
 
 Pick the right model tier per task automatically instead of switching models by hand.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -144,7 +144,7 @@ deterministic guard, and repeated failures escalate to the strong tier for a TTL
 | `@deepseek-ai/dsh` `0.1.6-alpha.2` | no longer supported; same removal, first line to ship `SettingsForms` |
 | `@deepseek-ai/dsh` `0.1.7-rc.2` | compatible (old line); verified on its checkout |
 | `@deepseek-ai/dsh` `0.2.2-rc.1` | compatible; verified against the published packages |
-| `@deepseek-ai/dsh` `0.3.0-rc.1` | **required**; verified against the published packages (`typecheck:ci`, the full test suite) and a real Loader composition |
+| `@deepseek-ai/dsh` `0.3.0-rc.4` | **required**; verified against the published packages (`typecheck:ci`, the full test suite) and a real Loader composition |
 | `@deepseek-ai/dsh` `0.2.1-rc.2` | compatible; the routing seam (`agent.model.select`) is available on that line |
 | `@deepseek-ai/cordis` `^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`, `@deepseek-ai/cosmokit` `^1.8.4`, `@deepseek-ai/schemastery` `^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` | peer baseline |
 
@@ -405,7 +405,7 @@ give the same behaviour two owners.
 ```bash
 pnpm install
 pnpm run typecheck      # against the local harness checkout type faces
-pnpm run typecheck:ci   # against the published 0.3.0-rc.1 faces (what CI runs)
+pnpm run typecheck:ci   # against the published 0.3.0-rc.4 faces (what CI runs)
 pnpm test
 pnpm run build
 pnpm run verify:self-contained
@@ -424,7 +424,7 @@ plus the Loader's `loader/volatile-update` event.
 
 ## Interoperability with other DSH plugins
 
-Verified against **DSH `0.3.0-rc.1`** and the high-star plugin set surveyed on 2026-10-05.
+Verified against **DSH `0.3.0-rc.4`** and the high-star plugin set surveyed on 2026-10-05.
 
 This plugin **does not interfere** with other plugins, including the widely installed high-star ones:
 
@@ -451,7 +451,7 @@ Static evidence: `dsh-plugin-doctor` K10–K13 report `pass` for every check on 
 PerryLink. Issues and pull requests are welcome at
 <https://github.com/PerryLink/dsh-autotier/issues>.
 
-**Applicable DSH version:** verified against `dsh-v0.3.0-rc.1`; `engines.dsh` is `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0`; see the compatibility table and `docs/compatibility.md` for full peer ranges.
+**Applicable DSH version:** verified against `dsh-v0.3.0-rc.4`; `engines.dsh` is `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0`; see the compatibility table and `docs/compatibility.md` for full peer ranges.
 
 ## PerryLink DSH Plugin Family
 

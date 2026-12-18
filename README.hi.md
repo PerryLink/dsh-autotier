@@ -4,7 +4,7 @@
 
 # dsh-autotier
 
-वर्तमान संस्करण `0.2.31`।
+वर्तमान संस्करण `0.2.32`।
 
 </div>
 
@@ -12,7 +12,7 @@
 
 > 🧊 **2026-10-31 से फ़्रीज़। रखरखाव मोड।** कोई नई सुविधा नहीं; केवल सुरक्षा और निर्भरता सुधार।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 ## रखरखाव स्थिति: 🧊 फ़्रीज़
 
@@ -123,7 +123,7 @@ profile की है, इस प्लगइन की नहीं; पंक�
 | `@deepseek-ai/dsh` `0.1.5-rc.2` | अब समर्थित नहीं; उसका `settings.register` / `settings/updated` अनुबंध upstream में हटा दिया गया |
 | `@deepseek-ai/dsh` `0.1.6-alpha.2` | अब समर्थित नहीं; वही हटाव, `SettingsForms` वाली पहली लाइन |
 | `@deepseek-ai/dsh` `0.1.7-rc.2` | संगत (पुरानी लाइन); उसके checkout पर सत्यापित |
-| `@deepseek-ai/dsh` `0.3.0-rc.1` | **आवश्यक**; मेल खाते checkout (`typecheck`) और प्रकाशित पैकेजों (`typecheck:ci`, पूरा टेस्ट सूट) दोनों पर सत्यापित |
+| `@deepseek-ai/dsh` `0.3.0-rc.4` | **आवश्यक**; मेल खाते checkout (`typecheck`) और प्रकाशित पैकेजों (`typecheck:ci`, पूरा टेस्ट सूट) दोनों पर सत्यापित |
 | `@deepseek-ai/cordis` `^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`, `@deepseek-ai/cosmokit` `^1.8.4`, `@deepseek-ai/schemastery` `^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` | peer आधार |
 
 peer ranges पाँचों प्रकाशित लाइनें स्पष्ट रूप से लिखती हैं (`>=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.4.0-0 || >=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0`), क्योंकि जिस range का एकमात्र prerelease comparator
@@ -365,7 +365,7 @@ pill और कार्ड का सेलेक्टर लिखते ह�
 ```bash
 pnpm install
 pnpm run typecheck      # स्थानीय harness checkout के type faces के विरुद्ध
-pnpm run typecheck:ci   # प्रकाशित 0.3.0-rc.1 faces के विरुद्ध (CI यही चलाता है)
+pnpm run typecheck:ci   # प्रकाशित 0.3.0-rc.4 faces के विरुद्ध (CI यही चलाता है)
 pnpm test
 pnpm run build
 pnpm run verify:self-contained
@@ -393,11 +393,11 @@ PerryLink. Issues और pull requests:
 Apache-2.0. देखें [LICENSE](./LICENSE) और
 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)।
 
-**लागू DSH संस्करण:** `dsh-v0.3.0-rc.1` पर सत्यापित; `engines.dsh` `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` है; पूर्ण peer ranges के लिए compatibility तालिका और `docs/compatibility.md` देखें।
+**लागू DSH संस्करण:** `dsh-v0.3.0-rc.4` पर सत्यापित; `engines.dsh` `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0` है; पूर्ण peer ranges के लिए compatibility तालिका और `docs/compatibility.md` देखें।
 
 ## अन्य DSH प्लगइनों के साथ अंतर-संचालनीयता
 
-**DSH `0.3.0-rc.1`** (वह रनटाइम जिसके लिए यह README प्रकाशित है) और 2026-10-05 को सर्वे किए गए उच्च-स्टार प्लगइन सेट के विरुद्ध सत्यापित।
+**DSH `0.3.0-rc.4`** (वह रनटाइम जिसके लिए यह README प्रकाशित है) और 2026-10-05 को सर्वे किए गए उच्च-स्टार प्लगइन सेट के विरुद्ध सत्यापित।
 
 यह प्लगइन अन्य प्लगइनों में **हस्तक्षेप नहीं करता**, उन उच्च-स्टार प्लगइनों सहित जो व्यापक रूप से इंस्टॉल हैं:
 
