@@ -1,7 +1,7 @@
 {
   "name": "dsh-autotier",
   "version": "0.2.32",
-  "description": "Automatic strong/cheap model-tier routing for DeepSeek Harness: intent-gated tier landing on the agent.model.select seam, plan-mode handoff (strong plans, cheap implements), deterministic high-risk guards on tools/pre-execute, failure escalation with TTL fallback, a /tier command, and tier status tools",
+  "description": "Automatic strong/cheap model-tier routing for DeepSeek Harness: intent-gated selection, plan-mode handoff, high-risk tool guards, TTL failure escalation, /tier command, and status tools.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/PerryLink/dsh-autotier.git"
@@ -141,7 +141,7 @@
   ],
   "engines": {
     "node": "^22.19.0 || >=24.9.0",
-    "dsh": ">=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0"
+    "dsh": ">=0.2.0-0 <0.4.0-0"
   },
   "packageManager": "pnpm@11.7.0",
   "peerDependencies": {
