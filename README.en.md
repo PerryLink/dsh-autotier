@@ -4,7 +4,7 @@
 
 # dsh-autotier
 
-Current version `0.2.32`.
+Current version `0.2.33`.
 
 **Automatic model-tier routing for DeepSeek Harness: one user instruction enters, one tier decision comes out — no manual model switching.**
 
