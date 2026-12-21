@@ -1,3 +1,5 @@
+> **状态：归档计划（Archive）** — 本仓库功能已由 DSH 原生能力及 dsh-fast / dsh-permission-rules 覆盖，按 4 步归档流程退役，请勿纳入新商业套件。
+
 <div align="center">
 
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-autotier/main/docs/assets/dsh-autotier-hero-real.png" width="100%" alt="DSH Web UI 真实截图：dsh-autotier 在插件页注册的 AutoTier 设置页（路由模式、档位落点、会话状态、模型目录）">
