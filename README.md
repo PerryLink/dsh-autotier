@@ -16,6 +16,10 @@
 
 最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.4`（2026-12-18）。
 
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**13,101**（2026-09-09 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-09-09:2026-12-21/dsh-autotier)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
+
 ## 维护状态：🧊 已冻结
 
 2026-10-31 起进入维护模式。包仍可安装；只计划安全与依赖修复。

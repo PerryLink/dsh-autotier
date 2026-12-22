@@ -39,6 +39,10 @@ dsh plugin --profile <name> add dsh-autotier
 
 <sub>Community plugin, not affiliated with DeepSeek. Canonical repository: <https://github.com/PerryLink/dsh-autotier> (Gitee is a mirror).</sub>
 
+<!-- automd:npm-downloads -->
+> npm total downloads: **13,101** (2026-09-09 to 2026-12-21, [official API](https://api.npmjs.org/downloads/point/2026-09-09:2026-12-21/dsh-autotier); raw npm count incl. CI/mirrors/bots)
+<!-- /automd:npm-downloads -->
+
 ## Maintenance status: 🧊 FROZEN
 
 Frozen on 2026-10-31 in maintenance mode. The package stays installable; only security and dependency fixes are planned.

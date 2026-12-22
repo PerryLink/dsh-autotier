@@ -14,6 +14,10 @@ Versão atual `0.2.33`.
 
 Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
+<!-- automd:npm-downloads -->
+> Downloads acumulados no npm: **13,101** (2026-09-09 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-09-09:2026-12-21/dsh-autotier); contagem bruta do npm incl. CI/espelhos/bots)
+<!-- /automd:npm-downloads -->
+
 ## Estado de manutenção: 🧊 CONGELADO
 
 Congelado em 2026-10-31 em modo manutenção. O pacote continua instalável; apenas correções de segurança e dependências estão previstas.
