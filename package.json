@@ -1,6 +1,6 @@
 {
   "name": "dsh-autotier",
-  "version": "0.2.33",
+  "version": "0.2.34",
   "description": "Automatic strong/cheap model-tier routing for DeepSeek Harness: intent-gated selection, plan-mode handoff, high-risk tool guards, TTL failure escalation, /tier command, and status tools.",
   "repository": {
     "type": "git",
