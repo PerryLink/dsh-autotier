@@ -150,6 +150,21 @@ export class AutotierRouter {
     this.ctx.on('agent/request', (payload, next) => this.onRequest(payload.agent, payload.turn, payload.step, next), { prepend: true })
     this.ctx.on('agent/error', payload => this.onAgentError(payload.agent, payload.error))
     this.ctx.on('agent/request-error', (payload, next) => this.onRequestError(payload.agent, payload.provider, payload.failure, next))
+    // DSH 0.4.0+ replaced `agent/request-error` with `agent/request-finish`.
+    // Register through a narrow structural escape so this module compiles
+    // cleanly against 0.3.x type declarations while handling 0.4.0+ hosts.
+    const rawOn = this.ctx.on as unknown as (
+      name: string,
+      listener: (
+        payload: { agent: Agent; provider?: string; failure?: { code?: unknown; status?: unknown }; outcome?: string; error?: { code?: unknown; status?: unknown } },
+        next: () => Promise<{ kind: 'retry' } | undefined>,
+      ) => Promise<{ kind: 'retry' } | undefined>,
+    ) => () => void
+    rawOn.call(this.ctx, 'agent/request-finish', (payload, next) => {
+      const failure = payload.failure ?? payload.error
+      if (failure === undefined) return next()
+      return this.onRequestError(payload.agent, payload.provider ?? 'unknown', failure, next)
+    })
     this.ctx.on('session/event', (session, event) => this.onSessionEvent(session, event))
     // Backfill the per-agent state at creation so the first request never pays
     // the lazy-init path on a hot turn; the listener is synchronous and a
