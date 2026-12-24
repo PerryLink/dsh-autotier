@@ -4,7 +4,7 @@
 
 # dsh-autotier
 
-Versão atual `0.2.34`.
+Versão atual `0.3.0`.
 
 </div>
 

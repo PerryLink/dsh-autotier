@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
+### Changed
+
+- feat(compat): dual-listen agent/request-finish for DSH 0.4.0+
+
 ## [0.2.34] - 2026-12-23
 
 - Maintenance release: sync the latest repository state, metadata and documentation.
