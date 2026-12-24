@@ -76,12 +76,12 @@ export async function apply(ctx: ClientContext): Promise<void> {
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-autotier: dictionaries')
   ctx.effect(() => installAutotierStyles(), 'dsh-autotier: stylesheet')
 
-  // $mount registers the 'remote.tier' namespace service and owns its removal
+  // $mount registers the 'remote:tier' namespace service and owns its removal
   // for this fiber's lifetime.
   await ctx.remote.$mount(AUTOTIER_REMOTE)
 
   const slots = ctx.get('slots') as unknown as SlotsFace
-  ctx.inject(['remote.tier'], (scope) => {
+  ctx.inject(['remote:tier'], (scope) => {
     const t = scope.locale.bind(NS)
     const unwrap = <T,>(result: RemoteResult<T>, method: string): T => {
       if (!result.ok) {
