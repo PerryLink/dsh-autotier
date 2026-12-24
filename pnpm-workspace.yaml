@@ -8,3 +8,6 @@ allowBuilds:
   koffi: true
 verifyDepsBeforeRun: false
 minimumReleaseAge: 0
+
+minimumReleaseAgeExclude:
+  - '@deepseek-ai/*'

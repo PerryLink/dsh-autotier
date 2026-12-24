@@ -4,15 +4,15 @@
 
 # dsh-autotier
 
-Versão atual `0.3.0`.
+Versão atual `0.3.1`.
 
 </div>
 
-*Captura real da interface web do DSH: a página AutoTier que o dsh-autotier registra na página de plugins (modo de roteamento, destinos por nível, estado da sessão ao vivo e catálogo de modelos; 1440×900, dsh-v0.3.0-rc.1, capturada em 2026-12-13).*
+*Captura real da interface web do DSH: a página AutoTier que o dsh-autotier registra na página de plugins (modo de roteamento, destinos por nível, estado da sessão ao vivo e catálogo de modelos; 1440×900, dsh-v0.4.0-alpha.1, capturada em 2026-12-13).*
 
 > 🧊 **CONGELADO — 2026-10-31. Modo manutenção.** Sem novos recursos; apenas correções de segurança e dependências.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
+Última verificação: DeepSeek Harness `dsh-v0.4.0-alpha.1` (2026-12-24).
 
 <!-- automd:npm-downloads -->
 > Downloads acumulados no npm: **13,101** (2026-09-09 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-09-09:2026-12-21/dsh-autotier); contagem bruta do npm incl. CI/espelhos/bots)
@@ -130,10 +130,10 @@ durante um TTL.
 | `@deepseek-ai/dsh` `0.1.5-rc.2` | não é mais suportada; o contrato `settings.register` / `settings/updated` que ela expõe foi removido a montante |
 | `@deepseek-ai/dsh` `0.1.6-alpha.2` | não é mais suportada; a mesma remoção, primeira linha com `SettingsForms` |
 | `@deepseek-ai/dsh` `0.1.7-rc.2` | compatível (linha antiga); verificada no checkout correspondente |
-| `@deepseek-ai/dsh` `0.3.0-rc.4` | **obrigatória**; verificada contra o checkout correspondente (`typecheck`) e os pacotes publicados (`typecheck:ci`, a suíte completa) |
+| `@deepseek-ai/dsh` `0.4.0-alpha.1` | **obrigatória**; verificada contra o checkout correspondente (`typecheck`) e os pacotes publicados (`typecheck:ci`, a suíte completa) |
 | `@deepseek-ai/cordis` `^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`, `@deepseek-ai/cosmokit` `^1.8.4`, `@deepseek-ai/schemastery` `^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` | base de peers |
 
-Os ranges de peers nomeiam as cinco linhas publicadas (`>=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.4.0-0 || >=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0`), porque um range cujo único comparador de prerelease
+Os ranges de peers nomeiam as cinco linhas publicadas (`>=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.4.0-0 || >=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0 || >=0.4.0-0 <0.5.0-0`), porque um range cujo único comparador de prerelease
 está numa tupla anterior não admite um alpha posterior. São atualizados por onda.
 O range declarado é deliberadamente mais amplo que o verificado: documenta o que o
 manifesto aceita, não o que foi testado.
@@ -380,7 +380,7 @@ também daria a um mesmo comportamento dois donos.
 ```bash
 pnpm install
 pnpm run typecheck      # contra as faces de tipo do checkout local do harness
-pnpm run typecheck:ci   # contra as faces publicadas 0.3.0-rc.4 (o que a CI executa)
+pnpm run typecheck:ci   # contra as faces publicadas 0.4.0-alpha.1 (o que a CI executa)
 pnpm test
 pnpm run build
 pnpm run verify:self-contained
@@ -410,7 +410,7 @@ Apache-2.0. Veja [LICENSE](./LICENSE) e
 
 ## Interoperabilidade com outros plugins do DSH
 
-Verificado contra **DSH `0.3.0-rc.4`** (o runtime para o qual este README é publicado) e o conjunto de plugins com mais estrelas pesquisado em 2026-10-05.
+Verificado contra **DSH `0.4.0-alpha.1`** (o runtime para o qual este README é publicado) e o conjunto de plugins com mais estrelas pesquisado em 2026-10-05.
 
 Este plugin **não interfere** em outros plugins, incluindo os de mais estrelas:
 

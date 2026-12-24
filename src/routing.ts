@@ -155,14 +155,23 @@ export class AutotierRouter {
     const rawOn = this.ctx.on as unknown as (
       name: string,
       listener: (
-        payload: { agent: Agent; provider?: string; failure?: { code?: unknown; status?: unknown }; outcome?: string; error?: { code?: unknown; status?: unknown } },
+        payload: {
+          agent: Agent
+          provider?: string
+          config?: { provider?: string }
+          failure?: { code?: unknown; status?: unknown }
+          error?: { code?: unknown; status?: unknown }
+          reason?: { kind?: string; failure?: { code?: unknown; status?: unknown } }
+        },
         next: () => Promise<{ kind: 'retry' } | undefined>,
       ) => Promise<{ kind: 'retry' } | undefined>,
     ) => () => void
     const onRequestFailed = (payload: Parameters<Parameters<typeof rawOn>[1]>[0], next: () => Promise<{ kind: 'retry' } | undefined>) => {
+      const finishReason = payload.reason
       const failure = payload.failure ?? payload.error
+        ?? (finishReason?.kind === 'error' || finishReason?.kind === 'aborted' ? finishReason.failure : undefined)
       if (failure === undefined) return next()
-      return this.onRequestError(payload.agent, payload.provider ?? 'unknown', failure, next)
+      return this.onRequestError(payload.agent, payload.provider ?? payload.config?.provider ?? 'unknown', failure, next)
     }
     rawOn.call(this.ctx, 'agent/request-error', onRequestFailed)
     rawOn.call(this.ctx, 'agent/request-finish', onRequestFailed)
