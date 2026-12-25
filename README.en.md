@@ -152,7 +152,7 @@ deterministic guard, and repeated failures escalate to the strong tier for a TTL
 | `@deepseek-ai/dsh` `0.2.1-rc.2` | compatible; the routing seam (`agent.model.select`) is available on that line |
 | `@deepseek-ai/cordis` `^4.0.5-alpha.1 \|\| ~4.2.0-alpha.3`, `@deepseek-ai/cosmokit` `^1.8.4`, `@deepseek-ai/schemastery` `^3.18.5-alpha.1 \|\| ~3.20.0-alpha.3` | peer baseline |
 
-Peer ranges name all published lines explicitly (`>=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.4.0-0 || >=0.2.1-0 <0.4.0-0 || >=0.2.2-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0 || >=0.3.0-0 <0.4.0-0`), because a semver range whose only prerelease
+Peer ranges name all published lines explicitly (`>=0.1.2-rc.1 <0.2.0 || >=0.1.5-alpha.1 <0.2.0 || >=0.1.6-0 <0.2.0 || >=0.1.7-0 <0.2.0 || >=0.2.0-0 <0.5.0-0 || >=0.2.1-0 <0.5.0-0 || >=0.2.2-0 <0.5.0-0 || >=0.2.3-0 <0.5.0-0 || >=0.3.0-0 <0.5.0-0`), because a semver range whose only prerelease
 comparator sits on an earlier version tuple does not admit a later alpha.
 They are refreshed per published wave. The declared range is deliberately wider
 than the verified one: it documents what the manifest accepts, not what has been
@@ -455,7 +455,7 @@ Static evidence: `dsh-plugin-doctor` K10–K13 report `pass` for every check on 
 PerryLink. Issues and pull requests are welcome at
 <https://github.com/PerryLink/dsh-autotier/issues>.
 
-**Applicable DSH version:** verified against `dsh-v0.3.0-rc.4`; `engines.dsh` is `>=0.2.0-0 <0.4.0-0 || >=0.2.3-0 <0.3.0-0`; see the compatibility table and `docs/compatibility.md` for full peer ranges.
+**Applicable DSH version:** verified against `dsh-v0.3.0-rc.4`; `engines.dsh` is `>=0.2.0-0 <0.5.0-0 || >=0.2.3-0 <0.3.0-0`; see the compatibility table and `docs/compatibility.md` for full peer ranges.
 
 ## PerryLink DSH Plugin Family
 
